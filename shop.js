@@ -127,7 +127,7 @@
       inhalt.querySelector('#konf-korb').onclick = e => { e.preventDefault(); zeigeKorb(); };
       inhalt.querySelector('#konf-rein').onclick = () => {
         if (opt.pflicht && !st.text.trim()) { t.focus(); t.style.borderColor = '#d32f2f'; return; }
-        korb.push({ id, variante: vn, preis, farbe: p.festeFarbe || st.farbe, akzent: opt.akzent ? st.akzent : '', text: opt.text ? st.text.trim() : '', menge: st.menge });
+        korb.push({ id, v: st.v, variante: vn, preis, farbe: p.festeFarbe || st.farbe, akzent: opt.akzent ? st.akzent : '', text: opt.text ? st.text.trim() : '', menge: st.menge });
         merken(); korbKnopf.classList.remove('huepf'); void korbKnopf.offsetWidth; korbKnopf.classList.add('huepf');
         zeigeKorb();
       };
@@ -180,12 +180,20 @@
     if (mb) mb.onclick = () => {
       const s2 = summen();
       const zeilen = korb.map(p => `${p.menge}× ${P[p.id].name} – ${p.variante} – ${details(p)} – ${eur(p.preis * p.menge)}`);
-      const body = `Hallo Your Wish 3D,\n\nich möchte bestellen:\n\n${zeilen.join('\n')}\n\nZwischensumme: ${eur(s2.waren)}\n${s2.rabatt ? `Abholrabatt 5 %: −${eur(s2.rabatt)}\n` : ''}Versand: ${s2.versand ? eur(s2.versand) : 'Abholung in Lünen'}\nGesamt: ${eur(s2.gesamt)}\n\n${lieferung === 'versand' ? 'Lieferadresse:\n\n' : ''}Name:\n\nViele Grüße`;
+      const body = `Hallo Your Wish 3D,\n\nich möchte bestellen:\n\n${zeilen.join('\n')}\n\nZwischensumme: ${eur(s2.waren)}\n${s2.rabatt ? `Abholrabatt 5 %: −${eur(s2.rabatt)}\n` : ''}Versand: ${s2.versand ? eur(s2.versand) : 'Abholung in Lünen'}\nGesamt: ${eur(s2.gesamt)}\n\n${lieferung === 'versand' ? 'Lieferadresse:\n\n' : ''}Name:\n\nViele Grüße\n\n— bitte diese Zeile nicht löschen —\n${auftragscode(s2)}`;
       location.href = `mailto:${MAIL}?subject=${encodeURIComponent('Bestellung über yourwish3d.github.io')}&body=${encodeURIComponent(body)}`;
     };
     if (PAYPAL_CLIENT_ID && korb.length) paypalKnoepfe();
     auf();
   }
+
+  // Maschinenlesbarer Auftragscode für die Auftragszentrale (PC-App): einfach die ganze Mail dort einfügen
+  const auftragscode = s => {
+    const daten = { nr: 'YW3D-' + new Date().toISOString().slice(2, 10).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(),
+      datum: new Date().toISOString(), lieferung, summen: s,
+      pos: korb.map(p => ({ id: p.id, v: p.v ?? Math.max(0, P[p.id].varianten.findIndex(v => v[0] === p.variante)), variante: p.variante, farbe: p.farbe, akzent: p.akzent, text: p.text, menge: p.menge, preis: p.preis })) };
+    return 'YW3D1:' + btoa(unescape(encodeURIComponent(JSON.stringify(daten)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  };
 
   // ---------- PayPal (PayPal-Konto, Kredit- und Debitkarte) ----------
   let sdk = null;
@@ -213,7 +221,7 @@
               shipping: { currency_code: 'EUR', value: s.versand.toFixed(2) },
               discount: { currency_code: 'EUR', value: s.rabatt.toFixed(2) } } },
             items: korb.map(p => ({ name: `${P[p.id].name} – ${p.variante}`.slice(0, 127), description: details(p).slice(0, 127) || undefined,
-              quantity: String(p.menge), unit_amount: { currency_code: 'EUR', value: p.preis.toFixed(2) }, category: 'PHYSICAL_GOODS' }))
+              sku: `${p.id}|${p.v ?? Math.max(0, P[p.id].varianten.findIndex(v => v[0] === p.variante))}`, quantity: String(p.menge), unit_amount: { currency_code: 'EUR', value: p.preis.toFixed(2) }, category: 'PHYSICAL_GOODS' }))
           }]
         });
       },
