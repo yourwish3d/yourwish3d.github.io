@@ -69,3 +69,9 @@
 .rechtlich{font-weight:500}
 .rechtlich span{flex:1}
 .konf-form input[type=text]{background:#fff}
+.farbreiter{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.farbreiter button{border:2px solid #eee;background:#fff;border-radius:999px;padding:5px 11px;font:inherit;font-size:.78rem;font-weight:800;cursor:pointer;color:#555}
+.farbreiter button.an{border-color:var(--orange,#ff7a1a);background:#fff6ef;color:var(--orange-d,#e85d00)}
+.farben button{width:32px;height:32px}
+.farben button.effekt{background-image:radial-gradient(circle at 30% 30%,rgba(255,255,255,.7) 0 1.5px,transparent 2px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.55) 0 1px,transparent 1.5px),radial-gradient(circle at 45% 80%,rgba(255,255,255,.5) 0 1px,transparent 1.5px)}
+.farbhinweis{font-size:.8rem;color:#777;margin-top:4px}

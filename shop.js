@@ -7,29 +7,36 @@
   const VERSAND = 4.95;          // pauschal innerhalb Deutschlands
   const ABHOL_RABATT = 0.05;     // 5 % Rabatt bei Abholung in Lünen
 
-  const FARBEN = [
-    ['Schwarz', '#1d1d1f'], ['Weiß', '#f7f7f5', 1], ['Hellblau', '#6cb8e6', 1], ['Blau', '#1f5fbf'], ['Rot', '#d32f2f'],
-    ['Orange', '#ff7a1a'], ['Gelb', '#f6c915', 1], ['Grün', '#2e9e4f'], ['Gold', '#c9a227'], ['Hautfarben', '#f1c7a5', 1]
-  ];
+  // Alle Bambu-Lab-PLA-Farben (offizielle Namen + Hex-Codes) – wir drucken auf Bestellung und kaufen die Rolle bei Bedarf nach.
+  const GRUPPEN = [
+    ['Basic', 'Basic · Standard', 'Jade White #FFFFFF|Beige #F7E6DE|Gold #E4BD68|Silver #A6A9AA|Gray #8E9089|Bronze #847D48|Brown #9D432C|Cocoa Brown #6F5034|Maroon Red #9D2235|Red #C12E1F|Magenta #EC008C|Pink #F55A74|Hot Pink #F5547C|Orange #FF6A13|Pumpkin Orange #FF9016|Sunflower Yellow #FEC600|Yellow #F4EE2A|Bright Green #BECF00|Bambu Green #00AE42|Mistletoe Green #3F8E43|Turquoise #00B1B7|Cyan #0086D6|Blue #0A2989|Cobalt Blue #0056B8|Purple #5E43B7|Indigo Purple #482960|Blue Gray #5B6579|Light Gray #D1D3D5|Dark Gray #545454|Black #000000'],
+    ['Matte', 'Matt', 'Ivory White #FFFFFF|Bone White #CBC6B8|Desert Tan #E8DBB7|Latte Brown #D3B7A7|Caramel #AE835B|Terracotta #B15533|Lilac Purple #AE96D4|Sakura Pink #E8AFCF|Mandarin Orange #F99963|Lemon Yellow #F7D959|Plum #950051|Scarlet Red #DE4343|Dark Red #BB3D43|Dark Brown #7D6556|Dark Chocolate #4D3324|Dark Green #68724D|Grass Green #61C680|Apple Green #C2E189|Ice Blue #A3D8E1|Sky Blue #56B7E6|Marine Blue #0078BF|Dark Blue #042F56|Ash Gray #9B9EA0|Nardo Gray #757575|Charcoal #1B1B1B'],
+    ['Silk+', 'Silk · Seidenglanz', 'Gold #F4A925|Silver #C8C8C8|Titan Gray #5F6367|Blue #008BDA|Purple #8671CB|Candy Red #D02727|Candy Green #018814|Rose Gold #BA9594|Baby Blue #A8C6EE|Pink #F7ADA6|Mint #96DCB9|Champagne #F3CFB2|White #FFFFFF'],
+    ['Effekt', 'Glitzer, Marmor & Galaxy', 'Classic Gold Sparkle #CEA629|Slate Gray Sparkle #8E9089|Crimson Red Sparkle #792B36|Royal Purple Sparkle #483D8B|Alpine Green Sparkle #3F5443|Onyx Black Sparkle #2D2B28|White Marble #F7F3F0|Red Granite #AD4E38|Galaxy Brown #684A43|Galaxy Green #3B665E|Galaxy Nebulae #424379|Galaxy Purple #594177']
+  ].map(([id, titel, liste]) => ({ id, titel, farben: liste.split('|').map(s => { const i = s.lastIndexOf(' #'); return [s.slice(0, i), s.slice(i + 1)]; }) }));
+  const FARBE = {};   // "Basic: Orange" -> {hex, gruppe}
+  GRUPPEN.forEach(g => g.farben.forEach(([n, h]) => { FARBE[`${g.id}: ${n}`] = { hex: h, gruppe: g.id, name: n }; }));
+  const hell = h => { const v = parseInt(h.slice(1), 16); return (0.299 * (v >> 16) + 0.587 * ((v >> 8) & 255) + 0.114 * (v & 255)) > 170; };
   // Produkte: varianten [Name, Preis, {akzent: true, text: 'Beschriftung'}]; akzent = zweite Farbe (Schrift/Logo)
   const P = {
-    kartenetui:   { name: 'Kartenetui für 20 Karten', bild: 'img/p-kartenetui-orange.jpg', farbe: 'Orange', akzentName: 'Logo-/Schriftfarbe',
+    kartenetui:   { name: 'Kartenetui für 20 Karten', bild: 'img/p-kartenetui-orange.jpg', farbe: 'Basic: Orange', akzentName: 'Logo-/Schriftfarbe',
                     varianten: [['Standard mit Logo', 9.90], ['Mit Name / Gravur', 14.90, { text: 'Name oder Gravur (max. 20 Zeichen)' }], ['Zweifarbig', 17.90, { akzent: true, text: 'Name (optional, max. 20 Zeichen)' }]] },
-    popup:        { name: 'Pop-up-Kartenetui', bild: 'img/p-popup-etui.jpg', farbe: 'Schwarz', varianten: [['Pop-up-Kartenetui', 11.90]] },
-    kartenhalter: { name: 'Kartenhalter zum Umhängen', bild: 'img/p-kartenhalter.jpg', farbe: 'Schwarz', varianten: [['Mit Logo', 7.90], ['Mit Name auf der Rückseite', 7.90, { text: 'Name (max. 20 Zeichen)' }]] },
+    popup:        { name: 'Pop-up-Kartenetui', bild: 'img/p-popup-etui.jpg', farbe: 'Basic: Black', varianten: [['Pop-up-Kartenetui', 11.90]] },
+    kartenhalter: { name: 'Kartenhalter zum Umhängen', bild: 'img/p-kartenhalter.jpg', farbe: 'Basic: Black', varianten: [['Mit Logo', 7.90], ['Mit Name auf der Rückseite', 7.90, { text: 'Name (max. 20 Zeichen)' }]] },
     halskette:    { name: 'Regenbogen-Halskette', bild: 'img/p-halskette.jpg', festeFarbe: 'Silk-Regenbogen', varianten: [['60 cm', 9.90]] },
-    headset:      { name: 'Headset-Halter unter dem Tisch', bild: 'img/p-headset.jpg', farbe: 'Schwarz', varianten: [['Headset-Halter', 14.90]] },
-    muelleimer:   { name: 'Mini-Mülleimer mit Schwingklappe', bild: 'img/p-muelleimer.jpg', farbe: 'Rot', varianten: [['21 cm', 49.90]] },
-    watchstaender:{ name: 'Smartwatch-Ladeständer', bild: 'img/p-watch-staender.jpg', farbe: 'Schwarz', akzentName: 'Logofarbe', akzentStandard: 'Rot',
+    headset:      { name: 'Headset-Halter unter dem Tisch', bild: 'img/p-headset.jpg', farbe: 'Basic: Black', varianten: [['Headset-Halter', 14.90]] },
+    muelleimer:   { name: 'Mini-Mülleimer mit Schwingklappe', bild: 'img/p-muelleimer.jpg', farbe: 'Basic: Red', varianten: [['21 cm', 49.90]] },
+    watchstaender:{ name: 'Smartwatch-Ladeständer', bild: 'img/p-watch-staender.jpg', farbe: 'Basic: Black', akzentName: 'Logofarbe', akzentStandard: 'Basic: Red',
                     varianten: [['Ladeständer', 17.90, { akzent: true, text: 'Uhrmodell (z. B. Galaxy Watch 6)' }]] },
-    watchschatulle:{ name: 'Smartwatch-Ladeschatulle', bild: 'img/p-watch-schatulle.jpg', farbe: 'Schwarz', akzentName: 'Logofarbe', akzentStandard: 'Rot',
+    watchschatulle:{ name: 'Smartwatch-Ladeschatulle', bild: 'img/p-watch-schatulle.jpg', farbe: 'Basic: Black', akzentName: 'Logofarbe', akzentStandard: 'Basic: Red',
                     varianten: [['Ladeschatulle', 14.90, { akzent: true, text: 'Uhrmodell (z. B. Galaxy Watch 6)' }]] },
-    monitor:      { name: 'Monitor-Ständer hochkant', bild: 'img/p-monitorstaender.jpg', farbe: 'Schwarz', varianten: [['Monitor-Ständer', 44.90, { text: 'Monitor-Modell (für die Passform)', pflicht: true }]] },
-    bierkasten:   { name: 'Batterie-Bierkasten', bild: 'img/p-batterie-bierkasten.jpg', farbe: 'Blau', akzentName: 'Schriftfarbe', akzentStandard: 'Weiß',
+    monitor:      { name: 'Monitor-Ständer hochkant', bild: 'img/p-monitorstaender.jpg', farbe: 'Basic: Black', varianten: [['Monitor-Ständer', 44.90, { text: 'Monitor-Modell (für die Passform)', pflicht: true }]] },
+    regaltraeger: { name: 'Regalbodenträger (5-mm-Stift)', bild: 'img/p-regalbodentraeger.jpg', farbe: 'Basic: Jade White', varianten: [['4er-Set', 5.90], ['8er-Set', 9.90]] },
+    bierkasten:   { name: 'Batterie-Bierkasten', bild: 'img/p-batterie-bierkasten.jpg', farbe: 'Matte: Marine Blue', akzentName: 'Schriftfarbe', akzentStandard: 'Basic: Jade White',
                     varianten: [['AA (20 Stück)', 9.90, { akzent: true }], ['AAA (20 Stück)', 8.90, { akzent: true }], ['Set AA + AAA', 16.90, { akzent: true }]] }
   };
   const eur = v => v.toFixed(2).replace('.', ',') + ' €';
-  const hex = n => (FARBEN.find(f => f[0] === n) || [, '#ccc'])[1];
+  const hex = n => (FARBE[n] || { hex: '#ccc' }).hex;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   // ---------- Warenkorb (im Browser gemerkt) ----------
@@ -61,9 +68,13 @@
   // ---------- Bestellmenü je Produkt ----------
   function konfigurieren(id) {
     const p = P[id]; if (!p) return;
-    const st = { v: 0, farbe: p.farbe || 'Schwarz', akzent: p.akzentStandard || 'Weiß', text: '', menge: 1 };
-    const farbknoepfe = (wert, art) => FARBEN.map(([n, h, hell]) =>
-      `<button type="button" data-art="${art}" data-farbe="${n}" title="${n}" style="background:${h}" ${hell ? 'data-hell' : ''} class="${n === wert ? 'an' : ''}"></button>`).join('');
+    const st = { v: 0, farbe: p.farbe || 'Basic: Black', akzent: p.akzentStandard || 'Basic: Jade White', text: '', menge: 1, tab: {} };
+    const farbknoepfe = (wert, art) => {
+      const aktiv = st.tab[art] || (FARBE[wert] || {}).gruppe || 'Basic';
+      return `<div class="farbreiter">${GRUPPEN.map(g => `<button type="button" data-tab="${g.id}" data-art="${art}" class="${g.id === aktiv ? 'an' : ''}">${esc(g.titel)}</button>`).join('')}</div>
+        <div class="farben">${GRUPPEN.find(g => g.id === aktiv).farben.map(([n, h]) => { const k = `${aktiv}: ${n}`;
+          return `<button type="button" data-art="${art}" data-farbe="${esc(k)}" title="${esc(n)}" style="background:${h}" ${hell(h) ? 'data-hell' : ''} class="${k === wert ? 'an' : ''}${aktiv === 'Effekt' ? ' effekt' : ''}"></button>`; }).join('')}</div>`;
+    };
     const zeichnen = () => {
       const [vn, preis, opt = {}] = p.varianten[st.v];
       inhalt.innerHTML = `<div class="konf">
@@ -75,8 +86,8 @@
           ${p.varianten.length > 1 ? `<div class="konf-gruppe"><b>Ausführung</b><div class="varianten">${p.varianten.map((v, i) =>
             `<label><span><input type="radio" name="var" value="${i}" ${i === st.v ? 'checked' : ''}> ${esc(v[0])}</span><span>${eur(v[1])}</span></label>`).join('')}</div></div>` : ''}
           ${p.festeFarbe ? `<div class="konf-gruppe"><b>Farbe</b><div class="farbname">${esc(p.festeFarbe)}</div></div>` :
-            `<div class="konf-gruppe"><b>Hauptfarbe</b><div class="farben">${farbknoepfe(st.farbe, 'farbe')}</div><div class="farbname">${esc(st.farbe)}</div></div>`}
-          ${opt.akzent ? `<div class="konf-gruppe"><b>${esc(p.akzentName || 'Schriftfarbe')}</b><div class="farben">${farbknoepfe(st.akzent, 'akzent')}</div><div class="farbname">${esc(st.akzent)}</div></div>` : ''}
+            `<div class="konf-gruppe"><b>Hauptfarbe</b>${farbknoepfe(st.farbe, 'farbe')}<div class="farbname">${esc(st.farbe)}</div></div>`}
+          ${opt.akzent ? `<div class="konf-gruppe"><b>${esc(p.akzentName || 'Schriftfarbe')}</b>${farbknoepfe(st.akzent, 'akzent')}<div class="farbname">${esc(st.akzent)}</div></div>` : ''}
           ${opt.text ? `<div class="konf-gruppe"><b>${esc(opt.text)}${opt.pflicht ? '' : ' <small>(optional)</small>'}</b><input type="text" maxlength="40" value="${esc(st.text)}" id="konf-text"></div>` : ''}
           <div class="konf-gruppe"><b>Menge</b><div class="menge"><button type="button" data-m="-1">−</button><span>${st.menge}</span><button type="button" data-m="1">+</button></div></div>
           <div class="konf-los"><button class="knopf" id="konf-rein">In den Warenkorb</button><a href="#" id="konf-korb" style="font-weight:800;color:var(--orange-d)">${korb.length ? 'Zum Warenkorb ›' : ''}</a></div>
@@ -84,6 +95,7 @@
         </div></div>`;
       inhalt.querySelectorAll('input[name=var]').forEach(r => r.onchange = () => { st.v = +r.value; zeichnen(); });
       inhalt.querySelectorAll('.farben button').forEach(b => b.onclick = () => { st[b.dataset.art] = b.dataset.farbe; zeichnen(); });
+      inhalt.querySelectorAll('.farbreiter button').forEach(b => b.onclick = () => { st.tab[b.dataset.art] = b.dataset.tab; zeichnen(); });
       inhalt.querySelectorAll('.menge button').forEach(b => b.onclick = () => { st.menge = Math.max(1, Math.min(20, st.menge + +b.dataset.m)); zeichnen(); });
       const t = inhalt.querySelector('#konf-text'); if (t) t.oninput = () => { st.text = t.value; };
       inhalt.querySelector('#konf-korb').onclick = e => { e.preventDefault(); zeigeKorb(); };
