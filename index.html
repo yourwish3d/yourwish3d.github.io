@@ -152,6 +152,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;
 footer a{color:#fff;margin-right:18px;text-decoration:none;font-weight:700}
 footer img{height:40px;width:auto;opacity:.95}
 footer small{display:block;margin-top:8px;opacity:.75}
+/* TOP-PRODUKT */
+.top-produkt{padding:26px 0 6px}
+.tp-karte{display:grid;grid-template-columns:1.15fr 1fr;gap:0;background:#1c1c20;border-radius:26px;overflow:hidden;box-shadow:0 18px 44px rgba(31,35,64,.22);color:#fff}
+.tp-bild img{width:100%;height:100%;object-fit:cover;display:block}
+.tp-text{padding:30px 32px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.tp-text h2{margin:0;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.1}
+.tp-text p{margin:0;color:#d9d6cf}
+.tp-etikett{align-self:flex-start;background:linear-gradient(135deg,var(--gelb),var(--orange));color:#1f2340}
+.tp-punkte{list-style:none;padding:0;margin:0;display:grid;gap:6px;color:#eee}
+.tp-preis{font-size:1.15rem}.tp-preis b{font-size:1.5rem;color:var(--gelb)}.tp-preis small{color:#aaa}
+.tp-text .knopf{align-self:flex-start}
+.sz-reihe{display:flex;gap:10px;overflow-x:auto;padding:16px 2px 6px;scrollbar-width:thin}
+.sz-t{flex:0 0 auto;width:86px;border:0;background:#fff;border-radius:14px;padding:6px 6px 8px;cursor:pointer;box-shadow:0 6px 16px rgba(31,35,64,.1);font:inherit;font-size:.78rem;font-weight:800;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .15s}
+.sz-t:hover{transform:translateY(-3px)}
+.sz-t img{width:74px;height:108px;object-fit:cover;border-radius:8px}
+.sz-plus{width:74px;height:108px;display:grid;place-items:center;font-size:2rem;background:#fff3e6;border-radius:8px}
+@media (max-width:820px){.tp-karte{grid-template-columns:1fr}.tp-text{padding:22px}}
+/* /TOP-PRODUKT */
 </style>
 <link rel="stylesheet" href="shop.css?v=20261206e">
 </head>
@@ -197,6 +215,33 @@ footer small{display:block;margin-top:8px;opacity:.75}
     <div class="punkt"><span class="ico">📍</span><b>Abholung in Lünen</b><small>Kostenlos – oder bequem per Versand.</small></div>
   </div>
 </div>
+
+
+
+
+<!-- TOP-PRODUKT Sternzeichen -->
+<section class="top-produkt" id="sternzeichen">
+  <div class="wrap">
+    <div class="tp-karte">
+      <div class="tp-bild"><img src="img/sternzeichen-banner.jpg" alt="Drei beleuchtete Sternzeichen-Lithophanien: Skorpion, Löwe und Fische im Leuchtkasten auf rotem Sockel"></div>
+      <div class="tp-text">
+        <span class="etikett tp-etikett">⭐ Top-Produkt</span>
+        <h2>Dein Sternzeichen als Leuchtbild</h2>
+        <p>Tagsüber ein feines weißes Relief, abends mit Licht von hinten ein leuchtendes Bild: alle 12 Sternzeichen in je zwei Motiven, mit Symbol, Name und Zeitraum. Die perfekte Geschenkidee zum Geburtstag.</p>
+        <ul class="tp-punkte">
+          <li>🎨 <b>Sockel in deiner Wunschfarbe</b> – über 80 Farben</li>
+          <li>✍️ <b>Gravur im Sockel</b> – Name oder Datum für +5 €</li>
+          <li>📐 <b>3 Größen</b> – S (10×15 cm), M (13×19 cm) und L (15×22 cm)</li>
+          <li>📷 <b>Auch mit eigenem Motiv</b> – dein Foto, dein Haustier, dein Lieblingsbild</li>
+        </ul>
+        <div class="tp-preis">ab <b>39,90 €</b> <small>· M 49,90 € · L 64,90 € · nur das Bild ab 14,90 €</small></div>
+        <a class="knopf" href="#" data-shop="sternzeichen">Sternzeichen wählen &amp; bestellen</a>
+      </div>
+    </div>
+    <div class="sz-reihe" aria-label="Alle Sternzeichen-Motive"><button class="sz-t" data-motiv="0" title="Widder (21.03.–20.04.)"><img src="img/sz/t-widder.jpg" alt="Widder" loading="lazy"><span>Widder</span></button><button class="sz-t" data-motiv="2" title="Stier (21.04.–20.05.)"><img src="img/sz/t-stier.jpg" alt="Stier" loading="lazy"><span>Stier</span></button><button class="sz-t" data-motiv="4" title="Zwillinge (21.05.–21.06.)"><img src="img/sz/t-zwillinge.jpg" alt="Zwillinge" loading="lazy"><span>Zwillinge</span></button><button class="sz-t" data-motiv="6" title="Krebs (22.06.–22.07.)"><img src="img/sz/t-krebs.jpg" alt="Krebs" loading="lazy"><span>Krebs</span></button><button class="sz-t" data-motiv="8" title="Löwe (23.07.–23.08.)"><img src="img/sz/t-loewe.jpg" alt="Löwe" loading="lazy"><span>Löwe</span></button><button class="sz-t" data-motiv="10" title="Jungfrau (24.08.–23.09.)"><img src="img/sz/t-jungfrau.jpg" alt="Jungfrau" loading="lazy"><span>Jungfrau</span></button><button class="sz-t" data-motiv="12" title="Waage (24.09.–23.10.)"><img src="img/sz/t-waage.jpg" alt="Waage" loading="lazy"><span>Waage</span></button><button class="sz-t" data-motiv="14" title="Skorpion (24.10.–22.11.)"><img src="img/sz/t-skorpion.jpg" alt="Skorpion" loading="lazy"><span>Skorpion</span></button><button class="sz-t" data-motiv="16" title="Schütze (23.11.–21.12.)"><img src="img/sz/t-schuetze.jpg" alt="Schütze" loading="lazy"><span>Schütze</span></button><button class="sz-t" data-motiv="18" title="Steinbock (22.12.–20.01.)"><img src="img/sz/t-steinbock.jpg" alt="Steinbock" loading="lazy"><span>Steinbock</span></button><button class="sz-t" data-motiv="20" title="Wassermann (21.01.–19.02.)"><img src="img/sz/t-wassermann.jpg" alt="Wassermann" loading="lazy"><span>Wassermann</span></button><button class="sz-t" data-motiv="22" title="Fische (20.02.–20.03.)"><img src="img/sz/t-fische.jpg" alt="Fische" loading="lazy"><span>Fische</span></button><button class="sz-t sz-eigen" data-motiv="eigen" title="Eigenes Foto"><span class="sz-plus">📷</span><span>Eigenes Motiv</span></button></div>
+  </div>
+</section>
+<!-- /TOP-PRODUKT -->
 
 <section id="produkte">
   <div class="wrap">
@@ -273,6 +318,14 @@ footer small{display:block;margin-top:8px;opacity:.75}
       <article class="karte" data-kat="nuetzlich geschenke">
         <div class="bild"><img src="img/p-batterie-bierkasten.jpg" alt="Batterie-Bierkasten für AA- und AAA-Batterien" loading="lazy"></div>
         <div class="text"><span class="etikett neu">Neu</span><h3>Batterie-Bierkasten</h3><p>Wie ein echter Kasten: 20 Fächer für AA oder AAA, Griffmulden und Löcher zum Rausdrücken – in deiner Lieblingsfarbe.</p><ul class="preise"><li>AA (20 Stück) <b>9,90 €</b></li><li>AAA (20 Stück) <b>8,90 €</b></li><li>Set AA + AAA <b>16,90 €</b></li></ul><a class="knopf" href="#" data-shop="bierkasten">Farbe wählen &amp; bestellen</a></div>
+      </article>
+      <article class="karte" data-kat="nuetzlich">
+        <div class="bild"><img src="img/p-drehstation.jpg" alt="Schwarze Drehstation, links geschlossen mit Logo-Haube, rechts offen mit roter V-Schiene und Fächern" loading="lazy"></div>
+        <div class="text"><span class="etikett neu">Neu</span><h3>Drehstation mit Haube</h3><p>Alles an einem Platz: abnehmbare V-Schiene zum Drehen, Fächer für Tabak, Blättchen und Filter, dazu eine Haube mit Logo, die alles staubfrei abdeckt. Haupt- und Schienenfarbe wählst du selbst.</p><span class="preis">34,90 €</span><a class="knopf" href="#" data-shop="drehstation">Farbe wählen &amp; bestellen</a></div>
+      </article>
+      <article class="karte" data-kat="nuetzlich">
+        <div class="bild"><img src="img/p-drehstation-mini.jpg" alt="Kleine schwarze Drehstation mit Logo-Deckel und roter V-Schiene" loading="lazy"></div>
+        <div class="text"><span class="etikett neu">Neu</span><h3>Drehstation Mini</h3><p>Kompakt für unterwegs oder die Schublade: V-Schiene zum Drehen, darunter ein Fach für Blättchen, oben ein Deckel mit Riegel und Logo.</p><span class="preis">19,90 €</span><a class="knopf" href="#" data-shop="drehmini">Farbe wählen &amp; bestellen</a></div>
       </article>
       <article class="karte" data-kat="figuren">
         <div class="bild"><img src="img/p-maerchen-regalsitzer.jpg" alt="Rapunzel-Regalsitzer auf einem Holzregal" loading="lazy"></div>
@@ -469,5 +522,6 @@ document.querySelectorAll('.sparten button').forEach(b => b.addEventListener('cl
 })();
 </script>
 <script src="shop.js?v=20261206e" defer></script>
+<script>/* TOP-PRODUKT */document.querySelectorAll('.sz-t').forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.motiv;window.__ywStartMotiv=m==='eigen'?null:+m;if(m==='eigen')window.__ywStartMotiv=document.querySelectorAll('.sz-t').length*2-1;document.querySelector('[data-shop="sternzeichen"]').click();}));/* /TOP-PRODUKT */</script>
 </body>
 </html>

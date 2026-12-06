@@ -19,6 +19,10 @@
   const hell = h => { const v = parseInt(h.slice(1), 16); return (0.299 * (v >> 16) + 0.587 * ((v >> 8) & 255) + 0.114 * (v & 255)) > 170; };
   // Produkte: varianten [Name, Preis, {akzent: true, text: 'Beschriftung'}]; akzent = zweite Farbe (Schrift/Logo)
   const P = {
+    sternzeichen: { name: 'Sternzeichen-Leuchtbild', bild: 'img/p-sternzeichen.jpg', fk: 'img/fk-lithophanie.png', farbe: 'Basic: Red', farbName: 'Sockelfarbe',
+                    listeName: 'Motiv', listeStart: 8, liste: [['Widder – Motiv A', 'img/sz/widder-A.jpg'], ['Widder – Motiv B', 'img/sz/widder-B.jpg'], ['Stier – Motiv A', 'img/sz/stier-A.jpg'], ['Stier – Motiv B', 'img/sz/stier-B.jpg'], ['Zwillinge – Motiv A', 'img/sz/zwillinge-A.jpg'], ['Zwillinge – Motiv B', 'img/sz/zwillinge-B.jpg'], ['Krebs – Motiv A', 'img/sz/krebs-A.jpg'], ['Krebs – Motiv B', 'img/sz/krebs-B.jpg'], ['Löwe – Motiv A', 'img/sz/loewe-A.jpg'], ['Löwe – Motiv B', 'img/sz/loewe-B.jpg'], ['Jungfrau – Motiv A', 'img/sz/jungfrau-A.jpg'], ['Jungfrau – Motiv B', 'img/sz/jungfrau-B.jpg'], ['Waage – Motiv A', 'img/sz/waage-A.jpg'], ['Waage – Motiv B', 'img/sz/waage-B.jpg'], ['Skorpion – Motiv A', 'img/sz/skorpion-A.jpg'], ['Skorpion – Motiv B', 'img/sz/skorpion-B.jpg'], ['Schütze – Motiv A', 'img/sz/schuetze-A.jpg'], ['Schütze – Motiv B', 'img/sz/schuetze-B.jpg'], ['Steinbock – Motiv A', 'img/sz/steinbock-A.jpg'], ['Steinbock – Motiv B', 'img/sz/steinbock-B.jpg'], ['Wassermann – Motiv A', 'img/sz/wassermann-A.jpg'], ['Wassermann – Motiv B', 'img/sz/wassermann-B.jpg'], ['Fische – Motiv A', 'img/sz/fische-A.jpg'], ['Fische – Motiv B', 'img/sz/fische-B.jpg'], ['— oder —'], ['Eigenes Foto / eigenes Motiv', 'img/p-lithophanie.jpg', 'Dein Foto schickst du uns nach der Bestellung per E-Mail an yourwish3d@gmail.com – wir bereiten es für die Lithophanie auf.']],
+                    groessen: [['S · Bild 10×15 cm', 0, 0], ['M · Bild 13×19 cm', 10, 5], ['L · Bild 15×22 cm (größtes Format)', 25, 10]],
+                    varianten: [['Leuchtkasten mit Sockel', 39.90], ['Leuchtkasten mit Sockel + Gravur im Sockel', 44.90, { text: 'Gravur für den Sockel (z. B. Name oder Datum, max. 20 Zeichen)', pflicht: true }], ['Nur das Lithophanie-Bild', 14.90, { nurBild: true }]] },
     drachenei:    { name: 'Drachenei – Babydrache', bild: 'img/p-drachenei.jpg', fk: 'img/fk-drachenei.png', farbe: 'Basic: Orange', akzentName: 'Flügelfarbe', akzentStandard: 'Basic: Turquoise',
                     varianten: [['Mehrfarbig (Ei weiß, Augen schwarz)', 19.90, { akzent: true }], ['Einfarbig / zum Selbstbemalen', 12.90]] },
     anhaenger:    { name: 'Christbaumanhänger mit Namen', bild: 'img/p-weihnachtsanhaenger.jpg', fk: 'img/fk-weihnachtsanhaenger.png', farbe: 'Basic: Red', akzentName: 'Name & Verzierung', akzentStandard: 'Basic: Jade White',
@@ -39,6 +43,12 @@
                     varianten: [['Ladeschatulle', 14.90, { akzent: true, text: 'Uhrmodell (z. B. Galaxy Watch 6)' }]] },
     monitor:      { name: 'Monitor-Ständer hochkant', bild: 'img/p-monitorstaender.jpg', fk: 'img/fk-monitor.png', farbe: 'Basic: Black', varianten: [['Monitor-Ständer', 44.90, { text: 'Monitor-Modell (für die Passform)', pflicht: true }]] },
     regaltraeger: { name: 'Regalbodenträger (5-mm-Stift)', bild: 'img/p-regalbodentraeger.jpg', fk: 'img/fk-regalbodentraeger.png', farbe: 'Basic: Jade White', varianten: [['4er-Set', 5.90], ['8er-Set', 9.90, { bild: 'img/p-regalbodentraeger-8.jpg', fk: 'img/fk-regalbodentraeger-8.png' }]] },
+    drehstation:  { name: 'Drehstation mit Haube', bild: 'img/p-drehstation.jpg', fk: 'img/fk-drehstation.png', farbe: 'Basic: Black', farbName: 'Farbe Schale & Haube', akzentName: 'V-Schiene & Logo', akzentStandard: 'Basic: Red',
+                    varianten: [['Drehstation', 34.90, { akzent: true }]] },
+    drehmini:     { name: 'Drehstation Mini', bild: 'img/p-drehstation-mini.jpg', fk: 'img/fk-drehstation-mini.png', farbe: 'Basic: Black', farbName: 'Farbe Sockel & Deckel', akzentName: 'V-Schiene & Logo', akzentStandard: 'Basic: Red',
+                    varianten: [['Drehstation Mini', 19.90, { akzent: true }]] },
+    lithophanie:  { name: 'Foto-Lithophanie 10×15 im Leuchtkasten', bild: 'img/p-lithophanie.jpg', fk: 'img/fk-lithophanie.png', farbe: 'Basic: Red', farbName: 'Sockelfarbe',
+                    varianten: [['Lithophanie mit Leuchtkasten & Sockel', 39.90, { text: 'Spruch für den Sockel (max. 20 Zeichen)' }], ['Nur Lithophanie-Bild 10×15', 14.90]] },
     bierkasten:   { name: 'Batterie-Bierkasten', bild: 'img/p-batterie-bierkasten.jpg', fk: 'img/fk-batterie-bierkasten.png', farbe: 'Matte: Marine Blue', akzentName: 'Schriftfarbe', akzentStandard: 'Basic: Jade White',
                     varianten: [['AA (20 Stück)', 9.90, { akzent: true }], ['AAA (20 Stück)', 8.90, { akzent: true, bild: 'img/p-batterie-bierkasten-aaa.jpg', fk: 'img/fk-batterie-bierkasten-aaa.png' }], ['Set AA + AAA', 16.90, { akzent: true, bild: 'img/p-batterie-bierkasten-set.jpg', fk: 'img/fk-batterie-bierkasten-set.png' }]] }
   };
@@ -100,7 +110,8 @@
   // ---------- Bestellmenü je Produkt ----------
   function konfigurieren(id) {
     const p = P[id]; if (!p) return;
-    const st = { v: 0, farbe: p.farbe || 'Basic: Black', akzent: p.akzentStandard || 'Basic: Jade White', text: '', menge: 1, tab: {} };
+    const st = { v: 0, farbe: p.farbe || 'Basic: Black', akzent: p.akzentStandard || 'Basic: Jade White', text: '', menge: 1, tab: {}, g: 0, wahl: p.liste ? (p.listeStart || 0) : -1 };
+    if (p.liste && window.__ywStartMotiv != null) { st.wahl = window.__ywStartMotiv; window.__ywStartMotiv = null; }
     const farbknoepfe = (wert, art) => {
       const aktiv = st.tab[art] || (FARBE[wert] || {}).gruppe || 'Basic';
       return `<div class="farbreiter">${GRUPPEN.map(g => `<button type="button" data-tab="${g.id}" data-art="${art}" class="${g.id === aktiv ? 'an' : ''}">${esc(g.titel)}</button>`).join('')}</div>
@@ -108,33 +119,43 @@
           return `<button type="button" data-art="${art}" data-farbe="${esc(k)}" title="${esc(n)}" style="background:${h}" ${hell(h) ? 'data-hell' : ''} class="${k === wert ? 'an' : ''}${aktiv === 'Effekt' ? ' effekt' : ''}"></button>`; }).join('')}</div>`;
     };
     const zeichnen = () => {
-      const [vn, preis, opt = {}] = p.varianten[st.v];
+      const [vn0, preis0, opt = {}] = p.varianten[st.v];
+      const gr = p.groessen ? p.groessen[st.g] : null;
+      const preis = Math.round((preis0 + (gr ? (opt.nurBild ? gr[2] : gr[1]) : 0)) * 100) / 100;
+      const vn = gr ? `${vn0} · ${gr[0]}` : vn0;
+      const motiv = p.liste ? p.liste[st.wahl] : null;
+      const bildJetzt = (motiv && motiv[1]) || opt.bild || p.bild;
       inhalt.innerHTML = `<div class="konf">
         <div class="konf-bild"><canvas id="konf-canvas" width="700" height="700" aria-label="${esc(p.name)} in deiner Farbe"></canvas>
           <div class="konf-farbpunkt">${p.festeFarbe ? esc(p.festeFarbe) : `<i style="background:${hex(st.farbe)}"></i>${esc(st.farbe)}${opt.akzent ? ` &nbsp;+&nbsp; <i style="background:${hex(st.akzent)}"></i>${esc(st.akzent)}` : ''}`}</div></div>
         <div class="konf-form">
           <h3>${esc(p.name)}</h3>
           <div class="konf-preis">${eur(preis * st.menge)}</div>
+          ${p.groessen ? `<div class="konf-gruppe"><b>Größe</b><div class="varianten">${p.groessen.map((g, i) =>
+            `<label><span><input type="radio" name="gr" value="${i}" ${i === st.g ? 'checked' : ''}> ${esc(g[0])}</span><span>${(opt.nurBild ? g[2] : g[1]) ? '+ ' + eur(opt.nurBild ? g[2] : g[1]) : ''}</span></label>`).join('')}</div></div>` : ''}
           ${p.varianten.length > 1 ? `<div class="konf-gruppe"><b>Ausführung</b><div class="varianten">${p.varianten.map((v, i) =>
-            `<label><span><input type="radio" name="var" value="${i}" ${i === st.v ? 'checked' : ''}> ${esc(v[0])}</span><span>${eur(v[1])}</span></label>`).join('')}</div></div>` : ''}
+            `<label><span><input type="radio" name="var" value="${i}" ${i === st.v ? 'checked' : ''}> ${esc(v[0])}</span><span>${eur(v[1] + (gr ? ((v[2] || {}).nurBild ? gr[2] : gr[1]) : 0))}</span></label>`).join('')}</div></div>` : ''}
+          ${p.liste ? `<div class="konf-gruppe"><b>${esc(p.listeName || 'Motiv')}</b><select id="konf-wahl" class="konf-wahl">${p.liste.map((m, i) => m[0].startsWith('—') ? `<option disabled>${esc(m[0])}</option>` : `<option value="${i}" ${i === st.wahl ? 'selected' : ''}>${esc(m[0])}</option>`).join('')}</select>${motiv && motiv[2] ? `<small class="konf-notiz">${esc(motiv[2])}</small>` : ''}</div>` : ''}
           ${p.festeFarbe ? `<div class="konf-gruppe"><b>Farbe</b><div class="farbname">${esc(p.festeFarbe)}</div></div>` :
-            `<div class="konf-gruppe"><b>Hauptfarbe</b>${farbknoepfe(st.farbe, 'farbe')}<div class="farbname">${esc(st.farbe)}</div></div>`}
+            `<div class="konf-gruppe"><b>${esc(p.farbName || 'Hauptfarbe')}</b>${farbknoepfe(st.farbe, 'farbe')}<div class="farbname">${esc(st.farbe)}</div></div>`}
           ${opt.akzent ? `<div class="konf-gruppe"><b>${esc(p.akzentName || 'Schriftfarbe')}</b>${farbknoepfe(st.akzent, 'akzent')}<div class="farbname">${esc(st.akzent)}</div></div>` : ''}
           ${opt.text ? `<div class="konf-gruppe"><b>${esc(opt.text)}${opt.pflicht ? '' : ' <small>(optional)</small>'}</b><input type="text" maxlength="40" value="${esc(st.text)}" id="konf-text"></div>` : ''}
           <div class="konf-gruppe"><b>Menge</b><div class="menge"><button type="button" data-m="-1">−</button><span>${st.menge}</span><button type="button" data-m="1">+</button></div></div>
           <div class="konf-los"><button class="knopf" id="konf-rein">In den Warenkorb</button><a href="#" id="konf-korb" style="font-weight:800;color:var(--orange-d)">${korb.length ? 'Zum Warenkorb ›' : ''}</a></div>
           <p class="konf-hinweis">Endpreis, gemäß § 19 UStG ohne Umsatzsteuer · zzgl. ${eur(VERSAND)} Versand oder kostenlos in Lünen abholen (dann 5 % Rabatt) · Lieferzeit ca. 14 Tage.</p>
         </div></div>`;
-      faerben(inhalt.querySelector('#konf-canvas'), opt.bild || p.bild, opt.fk || p.fk, p.festeFarbe ? null : hex(st.farbe), opt.akzent ? hex(st.akzent) : null);
+      faerben(inhalt.querySelector('#konf-canvas'), bildJetzt, opt.fk || p.fk, p.festeFarbe ? null : hex(st.farbe), opt.akzent ? hex(st.akzent) : null);
       inhalt.querySelectorAll('input[name=var]').forEach(r => r.onchange = () => { st.v = +r.value; zeichnen(); });
+      inhalt.querySelectorAll('input[name=gr]').forEach(r => r.onchange = () => { st.g = +r.value; zeichnen(); });
       inhalt.querySelectorAll('.farben button').forEach(b => b.onclick = () => { st[b.dataset.art] = b.dataset.farbe; zeichnen(); });
       inhalt.querySelectorAll('.farbreiter button').forEach(b => b.onclick = () => { st.tab[b.dataset.art] = b.dataset.tab; zeichnen(); });
       inhalt.querySelectorAll('.menge button').forEach(b => b.onclick = () => { st.menge = Math.max(1, Math.min(20, st.menge + +b.dataset.m)); zeichnen(); });
       const t = inhalt.querySelector('#konf-text'); if (t) t.oninput = () => { st.text = t.value; };
+      const w = inhalt.querySelector('#konf-wahl'); if (w) w.onchange = () => { st.wahl = +w.value; zeichnen(); };
       inhalt.querySelector('#konf-korb').onclick = e => { e.preventDefault(); zeigeKorb(); };
       inhalt.querySelector('#konf-rein').onclick = () => {
         if (opt.pflicht && !st.text.trim()) { t.focus(); t.style.borderColor = '#d32f2f'; return; }
-        korb.push({ id, v: st.v, variante: vn, preis, farbe: p.festeFarbe || st.farbe, akzent: opt.akzent ? st.akzent : '', text: opt.text ? st.text.trim() : '', menge: st.menge });
+        korb.push({ id, v: st.v, variante: vn, preis, farbe: p.festeFarbe || st.farbe, akzent: opt.akzent ? st.akzent : '', text: opt.text ? st.text.trim() : '', motiv: motiv ? motiv[0] : '', g: st.g, menge: st.menge });
         merken(); korbKnopf.classList.remove('huepf'); void korbKnopf.offsetWidth; korbKnopf.classList.add('huepf');
         zeigeKorb();
       };
@@ -149,7 +170,7 @@
     const versand = lieferung === 'versand' && korb.length ? VERSAND : 0;
     return { waren, rabatt, versand, gesamt: Math.round((waren - rabatt + versand) * 100) / 100 };
   };
-  const details = p => [p.farbe && `Farbe: ${p.farbe}`, p.akzent && `${(P[p.id].akzentName || 'Schrift')}: ${p.akzent}`, p.text && `Text: „${p.text}“`].filter(Boolean).join(' · ');
+  const details = p => [p.motiv && `Motiv: ${p.motiv}`, p.farbe && `Farbe: ${p.farbe}`, p.akzent && `${(P[p.id].akzentName || 'Schrift')}: ${p.akzent}`, p.text && `Text: „${p.text}“`].filter(Boolean).join(' · ');
 
   function zeigeKorb() {
     const s = summen();
@@ -198,7 +219,7 @@
   const auftragscode = s => {
     const daten = { nr: 'YW3D-' + new Date().toISOString().slice(2, 10).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(),
       datum: new Date().toISOString(), lieferung, summen: s,
-      pos: korb.map(p => ({ id: p.id, v: p.v ?? Math.max(0, P[p.id].varianten.findIndex(v => v[0] === p.variante)), variante: p.variante, farbe: p.farbe, akzent: p.akzent, text: p.text, menge: p.menge, preis: p.preis })) };
+      pos: korb.map(p => ({ id: p.id, v: p.v ?? Math.max(0, P[p.id].varianten.findIndex(v => v[0] === p.variante)), variante: p.variante, farbe: p.farbe, akzent: p.akzent, text: p.text, motiv: p.motiv || "", groesse: p.g ?? null, menge: p.menge, preis: p.preis })) };
     return 'YW3D1:' + btoa(unescape(encodeURIComponent(JSON.stringify(daten)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   };
 
