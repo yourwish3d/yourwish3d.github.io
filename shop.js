@@ -19,6 +19,8 @@
   const hell = h => { const v = parseInt(h.slice(1), 16); return (0.299 * (v >> 16) + 0.587 * ((v >> 8) & 255) + 0.114 * (v & 255)) > 170; };
   // Produkte: varianten [Name, Preis, {akzent: true, text: 'Beschriftung'}]; akzent = zweite Farbe (Schrift/Logo)
   const P = {
+    drachenei:    { name: 'Drachenei – Babydrache', bild: 'img/p-drachenei.jpg', fk: 'img/fk-drachenei.png', farbe: 'Basic: Orange', akzentName: 'Flügelfarbe', akzentStandard: 'Basic: Turquoise',
+                    varianten: [['Mehrfarbig (Ei weiß, Augen schwarz)', 19.90, { akzent: true }], ['Einfarbig / zum Selbstbemalen', 12.90]] },
     anhaenger:    { name: 'Christbaumanhänger mit Namen', bild: 'img/p-weihnachtsanhaenger.jpg', fk: 'img/fk-weihnachtsanhaenger.png', farbe: 'Basic: Red', akzentName: 'Name & Verzierung', akzentStandard: 'Basic: Jade White',
                     varianten: [['1 Anhänger', 6.90, { akzent: true, text: 'Name (max. 12 Zeichen)', pflicht: true }], ['3er-Set mit 3 Namen', 17.90, { akzent: true, text: '3 Namen, mit Komma getrennt', pflicht: true }]] },
     lichthaus:    { name: 'Winter-Lichthaus', bild: 'img/p-lichthaus.jpg', fk: 'img/fk-lichthaus.png', farbe: 'Basic: Red', akzentName: 'Dach (Schnee)', akzentStandard: 'Basic: Jade White', varianten: [['Lichthaus (ohne Teelicht)', 24.90, { akzent: true }]] },
