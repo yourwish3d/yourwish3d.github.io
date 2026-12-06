@@ -19,21 +19,21 @@
   const hell = h => { const v = parseInt(h.slice(1), 16); return (0.299 * (v >> 16) + 0.587 * ((v >> 8) & 255) + 0.114 * (v & 255)) > 170; };
   // Produkte: varianten [Name, Preis, {akzent: true, text: 'Beschriftung'}]; akzent = zweite Farbe (Schrift/Logo)
   const P = {
-    kartenetui:   { name: 'Kartenetui für 20 Karten', bild: 'img/p-kartenetui-orange.jpg', farbe: 'Basic: Orange', akzentName: 'Logo-/Schriftfarbe',
+    kartenetui:   { name: 'Kartenetui für 20 Karten', bild: 'img/p-kartenetui-orange.jpg', fk: 'img/fk-kartenetui.png', farbe: 'Basic: Orange', akzentName: 'Logo-/Schriftfarbe',
                     varianten: [['Standard mit Logo', 9.90], ['Mit Name / Gravur', 14.90, { text: 'Name oder Gravur (max. 20 Zeichen)' }], ['Zweifarbig', 17.90, { akzent: true, text: 'Name (optional, max. 20 Zeichen)' }]] },
-    popup:        { name: 'Pop-up-Kartenetui', bild: 'img/p-popup-etui.jpg', farbe: 'Basic: Black', varianten: [['Pop-up-Kartenetui', 11.90]] },
-    kartenhalter: { name: 'Kartenhalter zum Umhängen', bild: 'img/p-kartenhalter.jpg', farbe: 'Basic: Black', varianten: [['Mit Logo', 7.90], ['Mit Name auf der Rückseite', 7.90, { text: 'Name (max. 20 Zeichen)' }]] },
+    popup:        { name: 'Pop-up-Kartenetui', bild: 'img/p-popup-etui.jpg', fk: 'img/fk-popup.png', farbe: 'Basic: Black', varianten: [['Pop-up-Kartenetui', 11.90]] },
+    kartenhalter: { name: 'Kartenhalter zum Umhängen', bild: 'img/p-kartenhalter.jpg', fk: 'img/fk-kartenhalter.png', farbe: 'Basic: Black', varianten: [['Mit Logo', 7.90], ['Mit Name auf der Rückseite', 7.90, { text: 'Name (max. 20 Zeichen)' }]] },
     halskette:    { name: 'Regenbogen-Halskette', bild: 'img/p-halskette.jpg', festeFarbe: 'Silk-Regenbogen', varianten: [['60 cm', 9.90]] },
-    headset:      { name: 'Headset-Halter unter dem Tisch', bild: 'img/p-headset.jpg', farbe: 'Basic: Black', varianten: [['Headset-Halter', 14.90]] },
-    muelleimer:   { name: 'Mini-Mülleimer mit Schwingklappe', bild: 'img/p-muelleimer.jpg', farbe: 'Basic: Red', varianten: [['21 cm', 49.90]] },
-    watchstaender:{ name: 'Smartwatch-Ladeständer', bild: 'img/p-watch-staender.jpg', farbe: 'Basic: Black', akzentName: 'Logofarbe', akzentStandard: 'Basic: Red',
+    headset:      { name: 'Headset-Halter unter dem Tisch', bild: 'img/p-headset.jpg', fk: 'img/fk-headset.png', farbe: 'Basic: Black', varianten: [['Headset-Halter', 14.90]] },
+    muelleimer:   { name: 'Mini-Mülleimer mit Schwingklappe', bild: 'img/p-muelleimer.jpg', fk: 'img/fk-muelleimer.png', farbe: 'Basic: Red', varianten: [['21 cm', 49.90]] },
+    watchstaender:{ name: 'Smartwatch-Ladeständer', bild: 'img/p-watch-staender.jpg', fk: 'img/fk-watchstaender.png', farbe: 'Basic: Black', akzentName: 'Logofarbe', akzentStandard: 'Basic: Red',
                     varianten: [['Ladeständer', 17.90, { akzent: true, text: 'Uhrmodell (z. B. Galaxy Watch 6)' }]] },
-    watchschatulle:{ name: 'Smartwatch-Ladeschatulle', bild: 'img/p-watch-schatulle.jpg', farbe: 'Basic: Black', akzentName: 'Logofarbe', akzentStandard: 'Basic: Red',
+    watchschatulle:{ name: 'Smartwatch-Ladeschatulle', bild: 'img/p-watch-schatulle.jpg', fk: 'img/fk-watchschatulle.png', farbe: 'Basic: Black', akzentName: 'Logofarbe', akzentStandard: 'Basic: Red',
                     varianten: [['Ladeschatulle', 14.90, { akzent: true, text: 'Uhrmodell (z. B. Galaxy Watch 6)' }]] },
-    monitor:      { name: 'Monitor-Ständer hochkant', bild: 'img/p-monitorstaender.jpg', farbe: 'Basic: Black', varianten: [['Monitor-Ständer', 44.90, { text: 'Monitor-Modell (für die Passform)', pflicht: true }]] },
-    regaltraeger: { name: 'Regalbodenträger (5-mm-Stift)', bild: 'img/p-regalbodentraeger.jpg', farbe: 'Basic: Jade White', varianten: [['4er-Set', 5.90], ['8er-Set', 9.90]] },
-    bierkasten:   { name: 'Batterie-Bierkasten', bild: 'img/p-batterie-bierkasten.jpg', farbe: 'Matte: Marine Blue', akzentName: 'Schriftfarbe', akzentStandard: 'Basic: Jade White',
-                    varianten: [['AA (20 Stück)', 9.90, { akzent: true }], ['AAA (20 Stück)', 8.90, { akzent: true }], ['Set AA + AAA', 16.90, { akzent: true }]] }
+    monitor:      { name: 'Monitor-Ständer hochkant', bild: 'img/p-monitorstaender.jpg', fk: 'img/fk-monitor.png', farbe: 'Basic: Black', varianten: [['Monitor-Ständer', 44.90, { text: 'Monitor-Modell (für die Passform)', pflicht: true }]] },
+    regaltraeger: { name: 'Regalbodenträger (5-mm-Stift)', bild: 'img/p-regalbodentraeger.jpg', fk: 'img/fk-regalbodentraeger.png', farbe: 'Basic: Jade White', varianten: [['4er-Set', 5.90], ['8er-Set', 9.90, { bild: 'img/p-regalbodentraeger-8.jpg', fk: 'img/fk-regalbodentraeger-8.png' }]] },
+    bierkasten:   { name: 'Batterie-Bierkasten', bild: 'img/p-batterie-bierkasten.jpg', fk: 'img/fk-batterie-bierkasten.png', farbe: 'Matte: Marine Blue', akzentName: 'Schriftfarbe', akzentStandard: 'Basic: Jade White',
+                    varianten: [['AA (20 Stück)', 9.90, { akzent: true }], ['AAA (20 Stück)', 8.90, { akzent: true, bild: 'img/p-batterie-bierkasten-aaa.jpg', fk: 'img/fk-batterie-bierkasten-aaa.png' }], ['Set AA + AAA', 16.90, { akzent: true, bild: 'img/p-batterie-bierkasten-set.jpg', fk: 'img/fk-batterie-bierkasten-set.png' }]] }
   };
   const eur = v => v.toFixed(2).replace('.', ',') + ' €';
   const hex = n => (FARBE[n] || { hex: '#ccc' }).hex;
@@ -65,6 +65,31 @@
   }
   zaehler();
 
+  // ---------- Live-Vorschau: Produktbild in der gewählten Farbe einfärben ----------
+  // fk-*.png: Rot = Schattierung (128 = Grundton), Grün = Bereich (0 bleibt, 128 Hauptfarbe, 255 Schrift-/Logofarbe)
+  const bilder = {};
+  const ladeBild = src => bilder[src] || (bilder[src] = new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; }));
+  const rgbVon = h => { const v = parseInt(h.slice(1), 16); return [v >> 16, (v >> 8) & 255, v & 255]; };
+  let faerbLauf = 0;
+  async function faerben(cv, bild, fk, haupt, akzent) {
+    if (!cv) return; const lauf = ++faerbLauf;
+    const [b, k] = await Promise.all([ladeBild(bild), fk ? ladeBild(fk) : null]);
+    if (lauf !== faerbLauf || !b) return;
+    const W = cv.width, H = cv.height, c = cv.getContext('2d', { willReadFrequently: true });
+    c.drawImage(b, 0, 0, W, H);
+    if (!k || !haupt) return;
+    let out; try { out = c.getImageData(0, 0, W, H); } catch { return; }
+    const t = document.createElement('canvas'); t.width = W; t.height = H; const tc = t.getContext('2d', { willReadFrequently: true });
+    tc.drawImage(k, 0, 0, W, H); const m = tc.getImageData(0, 0, W, H).data, d = out.data;
+    const H1 = rgbVon(haupt), A1 = akzent ? rgbVon(akzent) : H1.map(v => v * 0.68);   // ohne Zweitfarbe: Logo als dunklere Prägung
+    for (let i = 0; i < d.length; i += 4) {
+      const reg = m[i + 1]; if (reg < 64) continue;
+      const col = reg > 191 ? A1 : H1, s = m[i] / 128, dunkel = Math.min(s, 1), hell = Math.max(0, Math.min(1, s - 1)) * 0.7;
+      for (let ch = 0; ch < 3; ch++) d[i + ch] = Math.max(Math.min(255, col[ch] * dunkel + (255 - col[ch]) * hell), s * 26);
+    }
+    c.putImageData(out, 0, 0);
+  }
+
   // ---------- Bestellmenü je Produkt ----------
   function konfigurieren(id) {
     const p = P[id]; if (!p) return;
@@ -78,7 +103,7 @@
     const zeichnen = () => {
       const [vn, preis, opt = {}] = p.varianten[st.v];
       inhalt.innerHTML = `<div class="konf">
-        <div class="konf-bild"><img src="${p.bild}" alt="${esc(p.name)}">
+        <div class="konf-bild"><canvas id="konf-canvas" width="700" height="700" aria-label="${esc(p.name)} in deiner Farbe"></canvas>
           <div class="konf-farbpunkt">${p.festeFarbe ? esc(p.festeFarbe) : `<i style="background:${hex(st.farbe)}"></i>${esc(st.farbe)}${opt.akzent ? ` &nbsp;+&nbsp; <i style="background:${hex(st.akzent)}"></i>${esc(st.akzent)}` : ''}`}</div></div>
         <div class="konf-form">
           <h3>${esc(p.name)}</h3>
@@ -93,6 +118,7 @@
           <div class="konf-los"><button class="knopf" id="konf-rein">In den Warenkorb</button><a href="#" id="konf-korb" style="font-weight:800;color:var(--orange-d)">${korb.length ? 'Zum Warenkorb ›' : ''}</a></div>
           <p class="konf-hinweis">Endpreis, gemäß § 19 UStG ohne Umsatzsteuer · zzgl. ${eur(VERSAND)} Versand oder kostenlos in Lünen abholen (dann 5 % Rabatt) · Lieferzeit ca. 14 Tage.</p>
         </div></div>`;
+      faerben(inhalt.querySelector('#konf-canvas'), opt.bild || p.bild, opt.fk || p.fk, p.festeFarbe ? null : hex(st.farbe), opt.akzent ? hex(st.akzent) : null);
       inhalt.querySelectorAll('input[name=var]').forEach(r => r.onchange = () => { st.v = +r.value; zeichnen(); });
       inhalt.querySelectorAll('.farben button').forEach(b => b.onclick = () => { st[b.dataset.art] = b.dataset.farbe; zeichnen(); });
       inhalt.querySelectorAll('.farbreiter button').forEach(b => b.onclick = () => { st.tab[b.dataset.art] = b.dataset.tab; zeichnen(); });

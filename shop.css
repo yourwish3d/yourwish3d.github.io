@@ -75,3 +75,4 @@
 .farben button{width:32px;height:32px}
 .farben button.effekt{background-image:radial-gradient(circle at 30% 30%,rgba(255,255,255,.7) 0 1.5px,transparent 2px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.55) 0 1px,transparent 1.5px),radial-gradient(circle at 45% 80%,rgba(255,255,255,.5) 0 1px,transparent 1.5px)}
 .farbhinweis{font-size:.8rem;color:#777;margin-top:4px}
+.konf-bild canvas{width:100%;max-width:340px;height:auto;aspect-ratio:1;border-radius:18px;box-shadow:0 14px 30px rgba(31,35,64,.15);background:#fff}
