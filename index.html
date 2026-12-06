@@ -167,6 +167,12 @@ footer small{display:block;margin-top:8px;opacity:.75}
 .sz-t{flex:0 0 auto;width:86px;border:0;background:#fff;border-radius:14px;padding:6px 6px 8px;cursor:pointer;box-shadow:0 6px 16px rgba(31,35,64,.1);font:inherit;font-size:.78rem;font-weight:800;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .15s}
 .sz-t:hover{transform:translateY(-3px)}
 .sz-t img{width:74px;height:108px;object-fit:cover;border-radius:8px}
+.sz-eigen-reihe{margin-top:10px;background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 6px 16px rgba(31,35,64,.08);display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.sz-eigen-reihe small{color:var(--grau);flex-basis:100%}
+.sz-beispiele{display:flex;gap:10px}
+.sz-bsp{border:0;background:#1c1c20;border-radius:14px;padding:6px 6px 8px;cursor:pointer;color:#fff;font:inherit;font-size:.78rem;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .15s}
+.sz-bsp:hover{transform:translateY(-3px)}
+.sz-bsp img{width:86px;height:126px;object-fit:cover;border-radius:8px}
 .sz-plus{width:74px;height:108px;display:grid;place-items:center;font-size:2rem;background:#fff3e6;border-radius:8px}
 @media (max-width:820px){.tp-karte{grid-template-columns:1fr}.tp-text{padding:22px}}
 /* /TOP-PRODUKT */
@@ -219,6 +225,7 @@ footer small{display:block;margin-top:8px;opacity:.75}
 
 
 
+
 <!-- TOP-PRODUKT Sternzeichen -->
 <section class="top-produkt" id="sternzeichen">
   <div class="wrap">
@@ -239,6 +246,10 @@ footer small{display:block;margin-top:8px;opacity:.75}
       </div>
     </div>
     <div class="sz-reihe" aria-label="Alle Sternzeichen-Motive"><button class="sz-t" data-motiv="0" title="Widder (21.03.–20.04.)"><img src="img/sz/t-widder.jpg" alt="Widder" loading="lazy"><span>Widder</span></button><button class="sz-t" data-motiv="2" title="Stier (21.04.–20.05.)"><img src="img/sz/t-stier.jpg" alt="Stier" loading="lazy"><span>Stier</span></button><button class="sz-t" data-motiv="4" title="Zwillinge (21.05.–21.06.)"><img src="img/sz/t-zwillinge.jpg" alt="Zwillinge" loading="lazy"><span>Zwillinge</span></button><button class="sz-t" data-motiv="6" title="Krebs (22.06.–22.07.)"><img src="img/sz/t-krebs.jpg" alt="Krebs" loading="lazy"><span>Krebs</span></button><button class="sz-t" data-motiv="8" title="Löwe (23.07.–23.08.)"><img src="img/sz/t-loewe.jpg" alt="Löwe" loading="lazy"><span>Löwe</span></button><button class="sz-t" data-motiv="10" title="Jungfrau (24.08.–23.09.)"><img src="img/sz/t-jungfrau.jpg" alt="Jungfrau" loading="lazy"><span>Jungfrau</span></button><button class="sz-t" data-motiv="12" title="Waage (24.09.–23.10.)"><img src="img/sz/t-waage.jpg" alt="Waage" loading="lazy"><span>Waage</span></button><button class="sz-t" data-motiv="14" title="Skorpion (24.10.–22.11.)"><img src="img/sz/t-skorpion.jpg" alt="Skorpion" loading="lazy"><span>Skorpion</span></button><button class="sz-t" data-motiv="16" title="Schütze (23.11.–21.12.)"><img src="img/sz/t-schuetze.jpg" alt="Schütze" loading="lazy"><span>Schütze</span></button><button class="sz-t" data-motiv="18" title="Steinbock (22.12.–20.01.)"><img src="img/sz/t-steinbock.jpg" alt="Steinbock" loading="lazy"><span>Steinbock</span></button><button class="sz-t" data-motiv="20" title="Wassermann (21.01.–19.02.)"><img src="img/sz/t-wassermann.jpg" alt="Wassermann" loading="lazy"><span>Wassermann</span></button><button class="sz-t" data-motiv="22" title="Fische (20.02.–20.03.)"><img src="img/sz/t-fische.jpg" alt="Fische" loading="lazy"><span>Fische</span></button><button class="sz-t sz-eigen" data-motiv="eigen" title="Eigenes Foto"><span class="sz-plus">📷</span><span>Eigenes Motiv</span></button></div>
+    <div class="sz-eigen-reihe"><b>📷 Oder dein eigenes Motiv – so sieht es aus:</b>
+      <div class="sz-beispiele"><button class="sz-bsp" data-motiv="eigen" title="Beispiel: Dein Hund"><img src="img/sz/t-eigen-hund.jpg" alt="Beispiel eigenes Motiv: Dein Hund als leuchtende Lithophanie" loading="lazy"><span>Dein Hund</span></button><button class="sz-bsp" data-motiv="eigen" title="Beispiel: Deine Katze"><img src="img/sz/t-eigen-katze.jpg" alt="Beispiel eigenes Motiv: Deine Katze als leuchtende Lithophanie" loading="lazy"><span>Deine Katze</span></button><button class="sz-bsp" data-motiv="eigen" title="Beispiel: Eure Familie"><img src="img/sz/t-eigen-familie.jpg" alt="Beispiel eigenes Motiv: Eure Familie als leuchtende Lithophanie" loading="lazy"><span>Eure Familie</span></button></div>
+      <small>Foto nach der Bestellung per E-Mail schicken – wir bereiten es für die Lithophanie auf.</small>
+    </div>
   </div>
 </section>
 <!-- /TOP-PRODUKT -->
@@ -522,6 +533,6 @@ document.querySelectorAll('.sparten button').forEach(b => b.addEventListener('cl
 })();
 </script>
 <script src="shop.js?v=20261206e" defer></script>
-<script>/* TOP-PRODUKT */document.querySelectorAll('.sz-t').forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.motiv;window.__ywStartMotiv=m==='eigen'?null:+m;if(m==='eigen')window.__ywStartMotiv=document.querySelectorAll('.sz-t').length*2-1;document.querySelector('[data-shop="sternzeichen"]').click();}));/* /TOP-PRODUKT */</script>
+<script>/* TOP-PRODUKT */document.querySelectorAll('.sz-t,.sz-bsp').forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.motiv;window.__ywStartMotiv=m==='eigen'?null:+m;if(m==='eigen')window.__ywStartMotiv=document.querySelectorAll('.sz-t').length*2-1;document.querySelector('[data-shop="sternzeichen"]').click();}));/* /TOP-PRODUKT */</script>
 </body>
 </html>
