@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Wish 3D – Dein Wunsch. Gedruckt.</title>
+<meta name="description" content="Your Wish 3D aus Lünen: individuelle 3D-Drucke, Geschenke mit Namen, Ersatzteile und Ideen, die es nirgends zu kaufen gibt.">
+<link rel="icon" href="img/printy.png">
+<style>
+:root{
+  --orange:#ff7a1a; --orange-d:#e05d00; --gelb:#ffc93c; --pink:#ff4f8b; --lila:#8b5cf6;
+  --blau:#2f80ff; --gruen:#22c55e; --ink:#1f2340; --grau:#5b6080; --bg:#fff8f0; --karte:#ffffff;
+  --r:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Nunito","Segoe UI Rounded","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:var(--orange-d)}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* Kopf */
+header{position:sticky;top:0;z-index:20;background:rgba(255,248,240,.92);backdrop-filter:blur(8px);border-bottom:1px solid #ffe3c9}
+.kopf{display:flex;align-items:center;justify-content:space-between;height:68px}
+.kopf img{height:46px;width:auto}
+nav a{margin-left:22px;font-weight:800;text-decoration:none;color:var(--ink)}
+nav a:hover{color:var(--orange-d)}
+nav .knopf{color:#fff}
+@media(max-width:720px){nav a:not(.knopf){display:none}}
+
+.knopf{display:inline-block;background:linear-gradient(135deg,var(--orange),var(--pink));color:#fff;font-weight:900;text-decoration:none;padding:12px 22px;border-radius:999px;box-shadow:0 6px 18px rgba(255,90,40,.35);transition:transform .15s}
+.knopf:hover{transform:translateY(-2px)}
+.knopf.hell{background:#fff;color:var(--orange-d);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+
+/* Start */
+.held{position:relative;overflow:hidden;padding:56px 0 70px}
+.held::before{content:"";position:absolute;inset:-40% -10% auto auto;width:720px;height:720px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#ffd76a 0,#ff9a3c 35%,#ff5f8f 65%,transparent 72%);opacity:.35;z-index:0}
+.held .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.held h1{font-size:clamp(2.3rem,5vw,3.6rem);line-height:1.08;margin:.2em 0 .35em;font-weight:900}
+.held h1 span{background:linear-gradient(90deg,var(--orange),var(--pink),var(--lila));-webkit-background-clip:text;background-clip:text;color:transparent}
+.held p.lead{font-size:1.2rem;color:var(--grau);max-width:34em}
+.marke{display:inline-block;background:#fff;border:2px solid #ffd9b8;border-radius:999px;padding:4px 14px;font-weight:800;font-size:.9rem;color:var(--orange-d)}
+.held .knoepfe{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+.printy{animation:schweben 5s ease-in-out infinite;filter:drop-shadow(0 18px 24px rgba(120,60,0,.25))}
+@keyframes schweben{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1.5deg)}}
+@media(max-width:820px){.held .wrap{grid-template-columns:1fr}.printy{max-width:320px;margin:0 auto}}
+
+/* Vorteile */
+.punkte{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-20px}
+.punkt{background:var(--karte);border-radius:var(--r);padding:20px;box-shadow:0 8px 24px rgba(31,35,64,.06)}
+.punkt b{display:block;font-size:1.05rem;margin:8px 0 4px}
+.punkt .ico{font-size:1.8rem}
+.punkt small{color:var(--grau);font-size:.95rem}
+@media(max-width:900px){.punkte{grid-template-columns:repeat(2,1fr)}}
+
+section{padding:64px 0}
+h2{font-size:clamp(1.8rem,3.5vw,2.5rem);margin:0 0 8px;font-weight:900}
+.unter{color:var(--grau);margin:0 0 30px;font-size:1.1rem}
+
+/* Produkte */
+.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.karte{background:var(--karte);border-radius:var(--r);overflow:hidden;box-shadow:0 10px 28px rgba(31,35,64,.08);display:flex;flex-direction:column;transition:transform .18s}
+.karte:hover{transform:translateY(-4px)}
+.karte .bild{background:#eef0f3;aspect-ratio:1/1}
+.karte .bild img{width:100%;height:100%;object-fit:cover}
+.karte .text{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.karte h3{margin:0;font-size:1.15rem}
+.karte p{margin:0;color:var(--grau);font-size:.96rem}
+.preis{font-weight:900;font-size:1.25rem;color:var(--orange-d)}
+.preise{list-style:none;padding:0;margin:4px 0 0;font-size:.95rem}
+.preise li{display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:3px 0}
+.preise b{color:var(--orange-d)}
+.karte .knopf{margin-top:auto;text-align:center;padding:10px 16px;font-size:.95rem}
+.etikett{align-self:flex-start;font-size:.75rem;font-weight:900;padding:3px 10px;border-radius:999px;background:#fff1e3;color:var(--orange-d)}
+.etikett.kunde{background:#e9f0ff;color:var(--blau)}
+.etikett.neu{background:#f1e9ff;color:var(--lila)}
+.hinweis{font-size:.85rem;color:var(--grau);margin-top:18px}
+
+/* Ablauf */
+.ablauf{background:linear-gradient(135deg,#fff 0,#fff3e6 100%)}
+.schritte{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.schritt{background:#fff;border-radius:var(--r);padding:22px;position:relative;box-shadow:0 8px 24px rgba(31,35,64,.06)}
+.schritt::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;
+  background:linear-gradient(135deg,var(--orange),var(--pink));color:#fff;font-weight:900;font-size:1.2rem;margin-bottom:10px}
+.schritt b{display:block;font-size:1.1rem}
+.schritt small{color:var(--grau);font-size:.95rem}
+@media(max-width:900px){.schritte{grid-template-columns:repeat(2,1fr)}}
+
+/* Wunsch-Formular */
+.wunsch{background:linear-gradient(135deg,var(--orange) 0,var(--pink) 60%,var(--lila) 100%);color:#fff;border-radius:32px;padding:40px;display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:center}
+.wunsch h2{color:#fff}
+.wunsch p{opacity:.95}
+.wunsch img{max-width:260px;margin:0 auto;filter:drop-shadow(0 14px 20px rgba(0,0,0,.25))}
+form{display:grid;gap:12px}
+label{font-weight:800;font-size:.95rem}
+input,select,textarea{width:100%;border:0;border-radius:14px;padding:12px 14px;font:inherit;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form .knopf{background:#fff;color:var(--orange-d);border:0;cursor:pointer;font:inherit;font-weight:900;font-size:1.05rem;justify-self:start}
+.klein{font-size:.85rem;opacity:.9}
+.klein a{color:#fff}
+@media(max-width:820px){.wunsch{grid-template-columns:1fr;padding:28px}.zwei{grid-template-columns:1fr}}
+
+/* Fuß */
+footer{background:var(--ink);color:#cfd3ea;padding:40px 0;margin-top:40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;align-items:center}
+footer a{color:#fff;margin-right:18px;text-decoration:none;font-weight:700}
+footer img{height:40px;width:auto;opacity:.95}
+footer small{display:block;margin-top:8px;opacity:.75}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap kopf">
+    <a href="#"><img src="img/logo-quer.png" alt="Your Wish 3D"></a>
+    <nav>
+      <a href="#produkte">Produkte</a>
+      <a href="#werkstatt">Werkstatt</a>
+      <a href="#ablauf">So geht's</a>
+      <a class="knopf" href="#wunsch">Wunsch schicken</a>
+    </nav>
+  </div>
+</header>
+
+<section class="held">
+  <div class="wrap">
+    <div>
+      <span class="marke">3D-Druck aus Lünen</span>
+      <h1>Dein Wunsch.<br><span>Gedruckt.</span></h1>
+      <p class="lead">Geschenke mit Namen, praktische Helfer für Zuhause und Ersatzteile, die es nirgends mehr gibt – wir entwerfen und drucken genau das, was du dir wünschst.</p>
+      <div class="knoepfe">
+        <a class="knopf" href="#wunsch">Wunsch schicken</a>
+        <a class="knopf hell" href="#produkte">Produkte ansehen</a>
+      </div>
+    </div>
+    <img class="printy" src="img/printy.png" alt="Printy, der Wunsch-Dschinni von Your Wish 3D">
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="punkte">
+    <div class="punkt"><span class="ico">✨</span><b>Alles nach Wunsch</b><small>Farbe, Größe, Name oder Logo – du bestimmst.</small></div>
+    <div class="punkt"><span class="ico">🔧</span><b>Auch Ersatzteile</b><small>Abgebrochene Halter, fehlende Clips, Sonderteile.</small></div>
+    <div class="punkt"><span class="ico">🎨</span><b>Mehrfarbig</b><small>Bis zu 4 Farben in einem Druck.</small></div>
+    <div class="punkt"><span class="ico">📍</span><b>Abholung in Lünen</b><small>Kostenlos – oder bequem per Versand.</small></div>
+  </div>
+</div>
+
+<section id="produkte">
+  <div class="wrap">
+    <h2>Unsere Produkte</h2>
+    <p class="unter">Fertig entwickelt und sofort bestellbar – auf Wunsch mit deinem Namen.</p>
+    <div class="raster">
+
+      <article class="karte">
+        <div class="bild"><img src="img/p-kartenetui-orange.jpg" alt="Kartenetui für 20 Karten, orange, mit Logo" loading="lazy"></div>
+        <div class="text">
+          <span class="etikett">Bestseller</span>
+          <h3>Kartenetui für 20 Karten</h3>
+          <p>Klappbox mit Scharnier und sicherem Verschluss – für Kredit-, Kunden- oder Visitenkarten.</p>
+          <ul class="preise">
+            <li>Standard mit Logo <b>9,90 €</b></li>
+            <li>Mit Name / Gravur <b>14,90 €</b></li>
+            <li>Zweifarbig <b>17,90 €</b></li>
+          </ul>
+          <a class="knopf" href="#wunsch" data-produkt="Kartenetui für 20 Karten">Anfragen</a>
+        </div>
+      </article>
+
+      <article class="karte">
+        <div class="bild"><img src="img/p-popup-etui.jpg" alt="Pop-up-Kartenetui mit Hebel" loading="lazy"></div>
+        <div class="text">
+          <span class="etikett neu">Neu</span>
+          <h3>Pop-up-Kartenetui</h3>
+          <p>Hebel drücken – die Karten fächern sich auf. Schlank für die Hosentasche.</p>
+          <span class="preis">Preis auf Anfrage</span>
+          <a class="knopf" href="#wunsch" data-produkt="Pop-up-Kartenetui">Anfragen</a>
+        </div>
+      </article>
+
+      <article class="karte">
+        <div class="bild"><img src="img/p-kartenhalter.jpg" alt="Ausweis- und Kartenhalter zum Umhängen" loading="lazy"></div>
+        <div class="text">
+          <h3>Kartenhalter zum Umhängen</h3>
+          <p>Mit Sichtfenster für Ausweis oder Dienstkarte, hinten mit Logo oder Name.</p>
+          <span class="preis">Preis auf Anfrage</span>
+          <a class="knopf" href="#wunsch" data-produkt="Kartenhalter zum Umhängen">Anfragen</a>
+        </div>
+      </article>
+
+      <article class="karte">
+        <div class="bild"><img src="img/p-halskette.jpg" alt="Regenbogen-Halskette, 60 cm" loading="lazy"></div>
+        <div class="text">
+          <h3>Regenbogen-Halskette</h3>
+          <p>60 cm, in einem Stück gedruckt – bewegliche Glieder in Silk-Regenbogenfarben.</p>
+          <span class="preis">Preis auf Anfrage</span>
+          <a class="knopf" href="#wunsch" data-produkt="Regenbogen-Halskette">Anfragen</a>
+        </div>
+      </article>
+
+      <article class="karte">
+        <div class="bild"><img src="img/p-headset.jpg" alt="Headset-Halter zum Schwenken unter den Tisch" loading="lazy"></div>
+        <div class="text">
+          <h3>Headset-Halter unter dem Tisch</h3>
+          <p>Wird unter die Tischplatte geschraubt und lässt sich wegschwenken.</p>
+          <span class="preis">Preis auf Anfrage</span>
+          <a class="knopf" href="#wunsch" data-produkt="Headset-Halter">Anfragen</a>
+        </div>
+      </article>
+
+      <article class="karte">
+        <div class="bild"><img src="img/p-muelleimer.jpg" alt="Kleiner Mülleimer mit Schwingklappe" loading="lazy"></div>
+        <div class="text">
+          <h3>Mini-Mülleimer mit Schwingklappe</h3>
+          <p>21 cm hoch, für Schreibtisch, Bad oder Auto – in deiner Lieblingsfarbe.</p>
+          <span class="preis">Preis auf Anfrage</span>
+          <a class="knopf" href="#wunsch" data-produkt="Mini-Mülleimer">Anfragen</a>
+        </div>
+      </article>
+
+    </div>
+    <p class="hinweis">Alle Preise sind Endpreise. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Lieferzeit ca. 14 Tage. Versand extra, Abholung in Lünen kostenlos. Es gelten unsere <a href="agb.html">AGB</a>.</p>
+  </div>
+</section>
+
+<section id="werkstatt" style="padding-top:20px">
+  <div class="wrap">
+    <h2>Aus unserer Werkstatt</h2>
+    <p class="unter">Das haben wir zuletzt für Kunden entworfen und gedruckt – so etwas geht auch für dich.</p>
+    <div class="raster">
+      <article class="karte">
+        <div class="bild"><img src="img/p-watch-staender.jpg" alt="Ladeständer für eine Smartwatch" loading="lazy"></div>
+        <div class="text"><span class="etikett kunde">Kundenwunsch</span><h3>Smartwatch-Ladeständer</h3><p>Für den Nachttisch: Ladepuck rein, Uhr mit Klettband dran, Kabel verschwindet hinten.</p></div>
+      </article>
+      <article class="karte">
+        <div class="bild"><img src="img/p-watch-schatulle.jpg" alt="Ladeschatulle für eine Smartwatch" loading="lazy"></div>
+        <div class="text"><span class="etikett kunde">Kundenwunsch</span><h3>Smartwatch-Ladeschatulle</h3><p>Kästchen mit Deckel – die Uhr lädt geschützt und staubfrei.</p></div>
+      </article>
+      <article class="karte">
+        <div class="bild"><img src="img/p-monitorstaender.jpg" alt="Ständer für einen Monitor im Hochformat" loading="lazy"></div>
+        <div class="text"><span class="etikett kunde">Kundenwunsch</span><h3>Monitor-Ständer hochkant</h3><p>Leichte Wabenstruktur, passgenau für Monitor und Stecker berechnet.</p></div>
+      </article>
+      <article class="karte">
+        <div class="bild"><img src="img/p-skelettuhr.jpg" alt="Mechanisches Uhrwerk aus dem 3D-Drucker" loading="lazy"></div>
+        <div class="text"><span class="etikett neu">In Arbeit</span><h3>Skelettuhr</h3><p>Ein echtes mechanisches Uhrwerk mit Pendel – komplett gedruckt.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="ablauf" class="ablauf">
+  <div class="wrap">
+    <h2>So erfüllen wir deinen Wunsch</h2>
+    <p class="unter">Vom Gedanken zum fertigen Teil – meist in wenigen Tagen.</p>
+    <div class="schritte">
+      <div class="schritt"><b>Wunsch schicken</b><small>Beschreibe kurz, was du brauchst. Ein Foto oder Maße helfen.</small></div>
+      <div class="schritt"><b>Entwurf &amp; Preis</b><small>Du bekommst eine Vorschau und ein festes Angebot – kostenlos und unverbindlich.</small></div>
+      <div class="schritt"><b>Druck</b><small>Nach deinem OK drucken wir in deinen Farben.</small></div>
+      <div class="schritt"><b>Abholen oder Versand</b><small>Lieferzeit ca. 14 Tage. Kostenlos in Lünen abholen oder per Post erhalten.</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="wunsch">
+  <div class="wrap">
+    <div class="wunsch">
+      <div>
+        <img src="img/printy.png" alt="Printy">
+        <h2>Was wünschst du dir?</h2>
+        <p>Schreib uns – Printy und wir melden uns mit einem Entwurf und einem Preis. Die Anfrage ist kostenlos und unverbindlich.</p>
+      </div>
+      <form id="wunschform">
+        <div class="zwei">
+          <div><label for="name">Dein Name</label><input id="name" required autocomplete="name"></div>
+          <div><label for="mail">Deine E-Mail</label><input id="mail" type="email" required autocomplete="email"></div>
+        </div>
+        <div><label for="produkt">Worum geht's?</label>
+          <select id="produkt">
+            <option>Eigener Wunsch / neue Idee</option>
+            <option>Kartenetui für 20 Karten</option>
+            <option>Pop-up-Kartenetui</option>
+            <option>Kartenhalter zum Umhängen</option>
+            <option>Regenbogen-Halskette</option>
+            <option>Headset-Halter</option>
+            <option>Mini-Mülleimer</option>
+            <option>Ersatzteil</option>
+          </select></div>
+        <div><label for="text">Beschreibung (Farbe, Name, Maße …)</label><textarea id="text" required></textarea></div>
+        <button class="knopf" type="submit">Wunsch per E-Mail senden</button>
+        <p class="klein">Der Knopf öffnet dein E-Mail-Programm mit deiner fertigen Nachricht. Fotos kannst du dort direkt anhängen. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <img src="img/logo-quer.png" alt="Your Wish 3D">
+      <small>© <span id="jahr"></span> Your Wish 3D · Lünen · Kleinunternehmer gemäß § 19 UStG</small>
+    </div>
+    <div>
+      <a href="impressum.html">Impressum</a>
+      <a href="agb.html">AGB</a>
+      <a href="datenschutz.html">Datenschutz</a>
+      <a href="widerruf.html">Widerruf</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const MAIL = 'seriouszocking.games@gmail.com';
+document.getElementById('jahr').textContent = new Date().getFullYear();
+document.querySelectorAll('[data-produkt]').forEach(a => a.addEventListener('click', () => {
+  const sel = document.getElementById('produkt');
+  for (const o of sel.options) if (o.text === a.dataset.produkt) sel.value = o.value;
+}));
+document.getElementById('wunschform').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  const betreff = 'Your Wish 3D – Anfrage: ' + v('produkt');
+  const text = 'Name: ' + v('name') + '\nE-Mail: ' + v('mail') + '\nThema: ' + v('produkt') + '\n\n' + v('text');
+  location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(betreff) + '&body=' + encodeURIComponent(text);
+});
+</script>
+</body>
+</html>
