@@ -21,7 +21,7 @@
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"Your Wish 3D","alternateName":"YourWish3D",
  "description":"3D-Druck-Service aus Lünen: personalisierte Geschenke, praktische Helfer und Ersatzteile nach Kundenwunsch.",
  "url":"https://yourwish3d.github.io/","logo":"https://yourwish3d.github.io/img/logo-quer.png","image":"https://yourwish3d.github.io/img/vorschau-og.jpg",
- "email":"seriouszocking.games@gmail.com",
+ "email":"yourwish3d@gmail.com",
  "address":{"@type":"PostalAddress","streetAddress":"Dernerstr. 83","postalCode":"44532","addressLocality":"Lünen","addressCountry":"DE"},
  "areaServed":["Lünen","Dortmund","Ruhrgebiet","Deutschland"],
  "makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Product","name":"Kartenetui für 20 Karten"},"price":"9.90","priceCurrency":"EUR"}]}
@@ -69,7 +69,7 @@ nav .knopf{color:#fff}
 /* Bühne: Drucker → Rauch → Printy → Wunsch */
 .buehne{position:relative;width:100%;max-width:470px;aspect-ratio:1/1.08;margin:0 auto}
 .buehne canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-.drucker{position:absolute;left:24%;bottom:2%;width:52%;z-index:3;opacity:0;filter:drop-shadow(0 16px 18px rgba(60,30,0,.25))}
+.drucker{position:absolute;left:30%;bottom:2%;width:40%;z-index:3;opacity:0;filter:drop-shadow(0 16px 18px rgba(60,30,0,.25))}
 .geist{position:absolute;left:8%;bottom:30%;width:84%;z-index:1;opacity:0;transform-origin:42% 92%;filter:drop-shadow(0 18px 24px rgba(120,60,0,.25))}
 .geist.schwebt{animation:schweben 5s ease-in-out infinite}
 .wunschkarte{position:absolute;right:-2%;bottom:10%;width:34%;z-index:4;background:#fff;border-radius:18px;padding:8px 8px 10px;box-shadow:0 14px 30px rgba(31,35,64,.18);text-align:center;opacity:0;font-size:.82rem;line-height:1.15}
@@ -181,7 +181,7 @@ footer small{display:block;margin-top:8px;opacity:.75}
     <div class="buehne" id="buehne" aria-label="Animation: Aus einem 3D-Drucker steigt Printy, der Wunsch-Dschinni, und erfüllt einen Wunsch">
       <canvas id="rauch"></canvas>
       <img class="geist" id="geist" src="img/printy.png" alt="Printy, der Wunsch-Dschinni von Your Wish 3D">
-      <img class="drucker" id="drucker" src="img/drucker.svg" alt="">
+      <img class="drucker" id="drucker" src="img/drucker.png" alt="">
       <div class="wunschkarte" id="wunschkarte"><img src="img/p-kartenetui-orange.jpg" alt=""><b>Dein Wunsch –<br>gedruckt!</b></div>
       <button class="nochmal" id="nochmal" title="Animation noch einmal abspielen" aria-label="Animation noch einmal abspielen">↻</button>
     </div>
@@ -357,7 +357,7 @@ footer small{display:block;margin-top:8px;opacity:.75}
 </footer>
 
 <script>
-const MAIL = 'seriouszocking.games@gmail.com';
+const MAIL = 'yourwish3d@gmail.com';
 document.getElementById('jahr').textContent = new Date().getFullYear();
 document.querySelectorAll('[data-produkt]').forEach(a => a.addEventListener('click', () => {
   const sel = document.getElementById('produkt');
