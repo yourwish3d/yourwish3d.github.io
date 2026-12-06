@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yourwish3d.github.io/sitemap.xml

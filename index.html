@@ -3,9 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your Wish 3D – Dein Wunsch. Gedruckt.</title>
+<title>Your Wish 3D – 3D-Druck aus Lünen | Dein Wunsch. Gedruckt.</title>
 <meta name="description" content="Your Wish 3D aus Lünen: individuelle 3D-Drucke, Geschenke mit Namen, Ersatzteile und Ideen, die es nirgends zu kaufen gibt.">
 <link rel="icon" href="img/printy.png">
+<link rel="canonical" href="https://yourwish3d.github.io/">
+<meta name="robots" content="index,follow">
+<meta name="keywords" content="Your Wish 3D, YourWish3D, 3D-Druck Lünen, 3D Druck Service, personalisierte Geschenke, Ersatzteile drucken, Kartenetui, 3D-Druck Dortmund, 3D-Druck Ruhrgebiet">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Your Wish 3D">
+<meta property="og:title" content="Your Wish 3D – Dein Wunsch. Gedruckt.">
+<meta property="og:description" content="3D-Druck aus Lünen: Geschenke mit Namen, praktische Helfer und Ersatzteile – genau nach deinem Wunsch.">
+<meta property="og:url" content="https://yourwish3d.github.io/">
+<meta property="og:image" content="https://yourwish3d.github.io/img/vorschau-og.jpg">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Your Wish 3D","alternateName":"YourWish3D",
+ "description":"3D-Druck-Service aus Lünen: personalisierte Geschenke, praktische Helfer und Ersatzteile nach Kundenwunsch.",
+ "url":"https://yourwish3d.github.io/","logo":"https://yourwish3d.github.io/img/logo-quer.png","image":"https://yourwish3d.github.io/img/vorschau-og.jpg",
+ "email":"seriouszocking.games@gmail.com",
+ "address":{"@type":"PostalAddress","streetAddress":"Dernerstr. 83","postalCode":"44532","addressLocality":"Lünen","addressCountry":"DE"},
+ "areaServed":["Lünen","Dortmund","Ruhrgebiet","Deutschland"],
+ "makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Product","name":"Kartenetui für 20 Karten"},"price":"9.90","priceCurrency":"EUR"}]}
+</script>
+
 <style>
 :root{
   --orange:#ff7a1a; --orange-d:#e05d00; --gelb:#ffc93c; --pink:#ff4f8b; --lila:#8b5cf6;
@@ -42,9 +63,22 @@ nav .knopf{color:#fff}
 .held p.lead{font-size:1.2rem;color:var(--grau);max-width:34em}
 .marke{display:inline-block;background:#fff;border:2px solid #ffd9b8;border-radius:999px;padding:4px 14px;font-weight:800;font-size:.9rem;color:var(--orange-d)}
 .held .knoepfe{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
-.printy{animation:schweben 5s ease-in-out infinite;filter:drop-shadow(0 18px 24px rgba(120,60,0,.25))}
-@keyframes schweben{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1.5deg)}}
-@media(max-width:820px){.held .wrap{grid-template-columns:1fr}.printy{max-width:320px;margin:0 auto}}
+@media(max-width:820px){.held .wrap{grid-template-columns:1fr}.buehne{max-width:340px}}
+
+
+/* Bühne: Drucker → Rauch → Printy → Wunsch */
+.buehne{position:relative;width:100%;max-width:470px;aspect-ratio:1/1.08;margin:0 auto}
+.buehne canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.drucker{position:absolute;left:24%;bottom:2%;width:52%;z-index:3;opacity:0;filter:drop-shadow(0 16px 18px rgba(60,30,0,.25))}
+.geist{position:absolute;left:8%;bottom:30%;width:84%;z-index:1;opacity:0;transform-origin:42% 92%;filter:drop-shadow(0 18px 24px rgba(120,60,0,.25))}
+.geist.schwebt{animation:schweben 5s ease-in-out infinite}
+.wunschkarte{position:absolute;right:-2%;bottom:10%;width:34%;z-index:4;background:#fff;border-radius:18px;padding:8px 8px 10px;box-shadow:0 14px 30px rgba(31,35,64,.18);text-align:center;opacity:0;font-size:.82rem;line-height:1.15}
+.wunschkarte img{border-radius:12px;margin-bottom:6px}
+.wunschkarte b{color:var(--orange-d)}
+.nochmal{position:absolute;left:0;bottom:0;z-index:5;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:var(--orange-d);font-size:1.2rem;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.1);opacity:0;transition:opacity .4s}
+.nochmal.da{opacity:1}
+@keyframes schweben{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1.5deg)}}
+@media(prefers-reduced-motion:reduce){.drucker,.geist,.wunschkarte{opacity:1!important}.geist.schwebt{animation:none}}
 
 /* Vorteile */
 .punkte{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-20px}
@@ -76,6 +110,16 @@ h2{font-size:clamp(1.8rem,3.5vw,2.5rem);margin:0 0 8px;font-weight:900}
 .etikett.kunde{background:#e9f0ff;color:var(--blau)}
 .etikett.neu{background:#f1e9ff;color:var(--lila)}
 .hinweis{font-size:.85rem;color:var(--grau);margin-top:18px}
+
+
+.sparten{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+.sparten button{border:2px solid #ffd9b8;background:#fff;color:var(--ink);font:inherit;font-weight:800;padding:8px 16px;border-radius:999px;cursor:pointer;transition:all .15s}
+.sparten button:hover{border-color:var(--orange)}
+.sparten button.an{background:linear-gradient(135deg,var(--orange),var(--pink));border-color:transparent;color:#fff}
+.sparten-info{background:#fff;border-left:5px solid var(--orange);border-radius:12px;padding:12px 16px;margin:-8px 0 22px;color:var(--grau)}
+.karte[hidden]{display:none}
+.bild.ikon{display:grid;place-items:center;background:linear-gradient(135deg,#fff1e3,#ffe0ef 55%,#ece4ff)}
+.bild.ikon span{font-size:5.5rem;filter:drop-shadow(0 10px 14px rgba(120,60,0,.18))}
 
 /* Ablauf */
 .ablauf{background:linear-gradient(135deg,#fff 0,#fff3e6 100%)}
@@ -117,7 +161,6 @@ footer small{display:block;margin-top:8px;opacity:.75}
     <a href="#"><img src="img/logo-quer.png" alt="Your Wish 3D"></a>
     <nav>
       <a href="#produkte">Produkte</a>
-      <a href="#werkstatt">Werkstatt</a>
       <a href="#ablauf">So geht's</a>
       <a class="knopf" href="#wunsch">Wunsch schicken</a>
     </nav>
@@ -135,7 +178,13 @@ footer small{display:block;margin-top:8px;opacity:.75}
         <a class="knopf hell" href="#produkte">Produkte ansehen</a>
       </div>
     </div>
-    <img class="printy" src="img/printy.png" alt="Printy, der Wunsch-Dschinni von Your Wish 3D">
+    <div class="buehne" id="buehne" aria-label="Animation: Aus einem 3D-Drucker steigt Printy, der Wunsch-Dschinni, und erfüllt einen Wunsch">
+      <canvas id="rauch"></canvas>
+      <img class="geist" id="geist" src="img/printy.png" alt="Printy, der Wunsch-Dschinni von Your Wish 3D">
+      <img class="drucker" id="drucker" src="img/drucker.svg" alt="">
+      <div class="wunschkarte" id="wunschkarte"><img src="img/p-kartenetui-orange.jpg" alt=""><b>Dein Wunsch –<br>gedruckt!</b></div>
+      <button class="nochmal" id="nochmal" title="Animation noch einmal abspielen" aria-label="Animation noch einmal abspielen">↻</button>
+    </div>
   </div>
 </section>
 
@@ -151,102 +200,95 @@ footer small{display:block;margin-top:8px;opacity:.75}
 <section id="produkte">
   <div class="wrap">
     <h2>Unsere Produkte</h2>
-    <p class="unter">Fertig entwickelt und sofort bestellbar – auf Wunsch mit deinem Namen.</p>
-    <div class="raster">
-
-      <article class="karte">
-        <div class="bild"><img src="img/p-kartenetui-orange.jpg" alt="Kartenetui für 20 Karten, orange, mit Logo" loading="lazy"></div>
-        <div class="text">
-          <span class="etikett">Bestseller</span>
-          <h3>Kartenetui für 20 Karten</h3>
-          <p>Klappbox mit Scharnier und sicherem Verschluss – für Kredit-, Kunden- oder Visitenkarten.</p>
-          <ul class="preise">
-            <li>Standard mit Logo <b>9,90 €</b></li>
-            <li>Mit Name / Gravur <b>14,90 €</b></li>
-            <li>Zweifarbig <b>17,90 €</b></li>
-          </ul>
-          <a class="knopf" href="#wunsch" data-produkt="Kartenetui für 20 Karten">Anfragen</a>
-        </div>
-      </article>
-
-      <article class="karte">
-        <div class="bild"><img src="img/p-popup-etui.jpg" alt="Pop-up-Kartenetui mit Hebel" loading="lazy"></div>
-        <div class="text">
-          <span class="etikett neu">Neu</span>
-          <h3>Pop-up-Kartenetui</h3>
-          <p>Hebel drücken – die Karten fächern sich auf. Schlank für die Hosentasche.</p>
-          <span class="preis">11,90 €</span>
-          <a class="knopf" href="#wunsch" data-produkt="Pop-up-Kartenetui">Anfragen</a>
-        </div>
-      </article>
-
-      <article class="karte">
-        <div class="bild"><img src="img/p-kartenhalter.jpg" alt="Ausweis- und Kartenhalter zum Umhängen" loading="lazy"></div>
-        <div class="text">
-          <h3>Kartenhalter zum Umhängen</h3>
-          <p>Mit Sichtfenster für Ausweis oder Dienstkarte, hinten mit Logo oder Name.</p>
-          <span class="preis">7,90 €</span>
-          <a class="knopf" href="#wunsch" data-produkt="Kartenhalter zum Umhängen">Anfragen</a>
-        </div>
-      </article>
-
-      <article class="karte">
-        <div class="bild"><img src="img/p-halskette.jpg" alt="Regenbogen-Halskette, 60 cm" loading="lazy"></div>
-        <div class="text">
-          <h3>Regenbogen-Halskette</h3>
-          <p>60 cm, in einem Stück gedruckt – bewegliche Glieder in Silk-Regenbogenfarben.</p>
-          <span class="preis">9,90 €</span>
-          <a class="knopf" href="#wunsch" data-produkt="Regenbogen-Halskette">Anfragen</a>
-        </div>
-      </article>
-
-      <article class="karte">
-        <div class="bild"><img src="img/p-headset.jpg" alt="Headset-Halter zum Schwenken unter den Tisch" loading="lazy"></div>
-        <div class="text">
-          <h3>Headset-Halter unter dem Tisch</h3>
-          <p>Wird unter die Tischplatte geschraubt und lässt sich wegschwenken.</p>
-          <span class="preis">14,90 €</span>
-          <a class="knopf" href="#wunsch" data-produkt="Headset-Halter">Anfragen</a>
-        </div>
-      </article>
-
-      <article class="karte">
-        <div class="bild"><img src="img/p-muelleimer.jpg" alt="Kleiner Mülleimer mit Schwingklappe" loading="lazy"></div>
-        <div class="text">
-          <h3>Mini-Mülleimer mit Schwingklappe</h3>
-          <p>21 cm hoch, für Schreibtisch, Bad oder Auto – in deiner Lieblingsfarbe.</p>
-          <span class="preis">49,90 €</span>
-          <a class="knopf" href="#wunsch" data-produkt="Mini-Mülleimer">Anfragen</a>
-        </div>
-      </article>
-
+    <p class="unter">Fertig entwickelt und sofort bestellbar – auf Wunsch in deiner Farbe oder mit deinem Namen.</p>
+    <div class="sparten" role="tablist">
+      <button class="an" data-sparte="alle">Alle</button>
+      <button data-sparte="nuetzlich">🏠 Nützliches</button>
+      <button data-sparte="geschenke">🎁 Geschenke &amp; Personalisiert</button>
+      <button data-sparte="schmuck">💎 Schmuck &amp; Accessoires</button>
+      <button data-sparte="figuren">🧚 Figuren &amp; Deko</button>
+      <button data-sparte="ersatzteile">🔧 Ersatzteile</button>
     </div>
-    <p class="hinweis">Alle Preise sind Endpreise. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Lieferzeit ca. 14 Tage. Versand extra, Abholung in Lünen kostenlos. Es gelten unsere <a href="agb.html">AGB</a>.</p>
-  </div>
-</section>
-
-<section id="werkstatt" style="padding-top:20px">
-  <div class="wrap">
-    <h2>Aus unserer Werkstatt</h2>
-    <p class="unter">Das haben wir zuletzt für Kunden entworfen und gedruckt – gibt es auch für dich, gern in deiner Wunschfarbe.</p>
-    <div class="raster">
-      <article class="karte">
+    <p class="sparten-info" id="info-ersatzteile" hidden>Kaputt, verloren, nicht mehr lieferbar? Schick uns ein Foto mit Maßen – oder bring das alte Teil in Lünen vorbei. Wir messen nach, konstruieren es neu und drucken es dir. Der genaue Preis kommt mit dem Angebot.</p>
+    <div class="raster" id="produktraster">
+      <article class="karte" data-kat="geschenke nuetzlich">
+        <div class="bild"><img src="img/p-kartenetui-orange.jpg" alt="Kartenetui für 20 Karten, orange, mit Logo" loading="lazy"></div>
+        <div class="text"><span class="etikett ">Bestseller</span><h3>Kartenetui für 20 Karten</h3><p>Klappbox mit Scharnier und sicherem Verschluss – für Kredit-, Kunden- oder Visitenkarten.</p><ul class="preise"><li>Standard mit Logo <b>9,90 €</b></li><li>Mit Name / Gravur <b>14,90 €</b></li><li>Zweifarbig <b>17,90 €</b></li></ul><a class="knopf" href="#wunsch" data-produkt="Kartenetui für 20 Karten">Anfragen</a></div>
+      </article>
+      <article class="karte" data-kat="nuetzlich">
+        <div class="bild"><img src="img/p-popup-etui.jpg" alt="Pop-up-Kartenetui mit Hebel" loading="lazy"></div>
+        <div class="text"><span class="etikett neu">Neu</span><h3>Pop-up-Kartenetui</h3><p>Hebel drücken – die Karten fächern sich auf. Schlank für die Hosentasche.</p><span class="preis">11,90 €</span><a class="knopf" href="#wunsch" data-produkt="Pop-up-Kartenetui">Anfragen</a></div>
+      </article>
+      <article class="karte" data-kat="nuetzlich geschenke">
+        <div class="bild"><img src="img/p-kartenhalter.jpg" alt="Ausweis- und Kartenhalter zum Umhängen" loading="lazy"></div>
+        <div class="text"><h3>Kartenhalter zum Umhängen</h3><p>Mit Sichtfenster für Ausweis oder Dienstkarte, hinten mit Logo oder Name.</p><span class="preis">7,90 €</span><a class="knopf" href="#wunsch" data-produkt="Kartenhalter zum Umhängen">Anfragen</a></div>
+      </article>
+      <article class="karte" data-kat="schmuck geschenke">
+        <div class="bild"><img src="img/p-halskette.jpg" alt="Regenbogen-Halskette, 60 cm" loading="lazy"></div>
+        <div class="text"><h3>Regenbogen-Halskette</h3><p>60 cm, in einem Stück gedruckt – bewegliche Glieder in Silk-Regenbogenfarben.</p><span class="preis">9,90 €</span><a class="knopf" href="#wunsch" data-produkt="Regenbogen-Halskette">Anfragen</a></div>
+      </article>
+      <article class="karte" data-kat="nuetzlich">
+        <div class="bild"><img src="img/p-headset.jpg" alt="Headset-Halter zum Schwenken unter den Tisch" loading="lazy"></div>
+        <div class="text"><h3>Headset-Halter unter dem Tisch</h3><p>Wird unter die Tischplatte geschraubt und lässt sich wegschwenken.</p><span class="preis">14,90 €</span><a class="knopf" href="#wunsch" data-produkt="Headset-Halter">Anfragen</a></div>
+      </article>
+      <article class="karte" data-kat="nuetzlich">
+        <div class="bild"><img src="img/p-muelleimer.jpg" alt="Kleiner Mülleimer mit Schwingklappe" loading="lazy"></div>
+        <div class="text"><h3>Mini-Mülleimer mit Schwingklappe</h3><p>21 cm hoch, für Schreibtisch, Bad oder Auto – in deiner Lieblingsfarbe.</p><span class="preis">49,90 €</span><a class="knopf" href="#wunsch" data-produkt="Mini-Mülleimer">Anfragen</a></div>
+      </article>
+      <article class="karte" data-kat="nuetzlich">
         <div class="bild"><img src="img/p-watch-staender.jpg" alt="Ladeständer für eine Smartwatch" loading="lazy"></div>
         <div class="text"><span class="etikett kunde">Kundenwunsch</span><h3>Smartwatch-Ladeständer</h3><p>Für den Nachttisch: Ladepuck rein, Uhr mit Klettband dran, Kabel verschwindet hinten.</p><span class="preis">17,90 €</span><a class="knopf" href="#wunsch" data-produkt="Smartwatch-Ladeständer">Anfragen</a></div>
       </article>
-      <article class="karte">
+      <article class="karte" data-kat="nuetzlich">
         <div class="bild"><img src="img/p-watch-schatulle.jpg" alt="Ladeschatulle für eine Smartwatch" loading="lazy"></div>
         <div class="text"><span class="etikett kunde">Kundenwunsch</span><h3>Smartwatch-Ladeschatulle</h3><p>Kästchen mit Deckel – die Uhr lädt geschützt und staubfrei.</p><span class="preis">14,90 €</span><a class="knopf" href="#wunsch" data-produkt="Smartwatch-Ladeschatulle">Anfragen</a></div>
       </article>
-      <article class="karte">
+      <article class="karte" data-kat="nuetzlich">
         <div class="bild"><img src="img/p-monitorstaender.jpg" alt="Ständer für einen Monitor im Hochformat" loading="lazy"></div>
         <div class="text"><span class="etikett kunde">Kundenwunsch</span><h3>Monitor-Ständer hochkant</h3><p>Leichte Wabenstruktur, passgenau für Monitor und Stecker berechnet.</p><span class="preis">44,90 €</span><a class="knopf" href="#wunsch" data-produkt="Monitor-Ständer hochkant">Anfragen</a></div>
       </article>
-      <article class="karte">
+      <article class="karte" data-kat="figuren">
+        <div class="bild ikon"><span>🧚</span></div>
+        <div class="text"><span class="etikett neu">Demnächst</span><h3>Märchen-Regalsitzer</h3><p>Rapunzel, Froschkönig &amp; Co. sitzen bald auf deiner Regalkante – mehrfarbig gedruckt, ganz ohne Bemalen.</p><span class="preis">Bald erhältlich</span><a class="knopf" href="#wunsch" data-produkt="Figuren">Anfragen</a></div>
+      </article>
+      <article class="karte" data-kat="figuren">
         <div class="bild"><img src="img/p-skelettuhr.jpg" alt="Mechanisches Uhrwerk aus dem 3D-Drucker" loading="lazy"></div>
-        <div class="text"><span class="etikett neu">In Arbeit</span><h3>Skelettuhr</h3><p>Ein echtes mechanisches Uhrwerk mit Pendel – komplett gedruckt.</p></div>
+        <div class="text"><span class="etikett neu">In Arbeit</span><h3>Skelettuhr</h3><p>Ein echtes mechanisches Uhrwerk mit Pendel – komplett gedruckt.</p><span class="preis">Bald erhältlich</span><a class="knopf" href="#wunsch" data-produkt="Figuren">Anfragen</a></div>
+      </article>
+      <article class="karte" data-kat="ersatzteile">
+        <div class="bild ikon"><span>🪟</span></div>
+        <div class="text"><h3>Gardinenstangen-Clip</h3><p>Abgebrochene Clips, Gleiter oder Endkappen für deine Gardinenstange – passend nachgedruckt.</p><span class="preis">ab 4,90 €</span><a class="knopf" href="#wunsch" data-produkt="Ersatzteil">Anfragen</a></div>
+      </article>
+      <article class="karte" data-kat="ersatzteile">
+        <div class="bild ikon"><span>📚</span></div>
+        <div class="text"><h3>Regalbodenträger</h3><p>Fehlende oder gebrochene Bodenträger, auch Sondermaße – im 4er-Set.</p><span class="preis">ab 5,90 €</span><a class="knopf" href="#wunsch" data-produkt="Ersatzteil">Anfragen</a></div>
+      </article>
+      <article class="karte" data-kat="ersatzteile">
+        <div class="bild ikon"><span>🔋</span></div>
+        <div class="text"><h3>Batteriefachdeckel</h3><p>Deckel für Fernbedienung, Spielzeug oder Waage verloren? Wir drucken ihn passend.</p><span class="preis">ab 5,90 €</span><a class="knopf" href="#wunsch" data-produkt="Ersatzteil">Anfragen</a></div>
+      </article>
+      <article class="karte" data-kat="ersatzteile">
+        <div class="bild ikon"><span>🍽️</span></div>
+        <div class="text"><h3>Spülmaschinen-Korbrolle</h3><p>Rollen und Halter für den Geschirrkorb – Hersteller-Ersatz oft teuer oder nicht mehr lieferbar.</p><span class="preis">ab 4,90 €</span><a class="knopf" href="#wunsch" data-produkt="Ersatzteil">Anfragen</a></div>
+      </article>
+      <article class="karte" data-kat="ersatzteile">
+        <div class="bild ikon"><span>🚪</span></div>
+        <div class="text"><h3>Griffe &amp; Knöpfe</h3><p>Schubladen-, Schrank- oder Drehknöpfe – auch passend zu deinen alten Möbeln.</p><span class="preis">ab 6,90 €</span><a class="knopf" href="#wunsch" data-produkt="Ersatzteil">Anfragen</a></div>
+      </article>
+      <article class="karte" data-kat="ersatzteile">
+        <div class="bild ikon"><span>🪑</span></div>
+        <div class="text"><h3>Möbelfüße &amp; Gleiter</h3><p>Ausgleichsfüße, Kappen und Filzgleiter-Halter für Stühle und Tische.</p><span class="preis">ab 5,90 €</span><a class="knopf" href="#wunsch" data-produkt="Ersatzteil">Anfragen</a></div>
+      </article>
+      <article class="karte" data-kat="ersatzteile">
+        <div class="bild ikon"><span>🔌</span></div>
+        <div class="text"><h3>Kabelclips &amp; -halter</h3><p>Ordnung unter dem Schreibtisch oder am Bett – im 10er-Set, in deiner Farbe.</p><span class="preis">ab 5,90 €</span><a class="knopf" href="#wunsch" data-produkt="Ersatzteil">Anfragen</a></div>
+      </article>
+      <article class="karte" data-kat="ersatzteile">
+        <div class="bild ikon"><span>🚿</span></div>
+        <div class="text"><h3>Brausehalter</h3><p>Ersatz für den gebrochenen Duschkopfhalter – auch für andere Stangen-Durchmesser.</p><span class="preis">ab 7,90 €</span><a class="knopf" href="#wunsch" data-produkt="Ersatzteil">Anfragen</a></div>
       </article>
     </div>
+    <p class="hinweis">Alle Preise sind Endpreise. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Lieferzeit ca. 14 Tage. Versand extra, Abholung in Lünen kostenlos. Es gelten unsere <a href="agb.html">AGB</a>.</p>
   </div>
 </section>
 
@@ -289,6 +331,7 @@ footer small{display:block;margin-top:8px;opacity:.75}
             <option>Smartwatch-Ladeschatulle</option>
             <option>Monitor-Ständer hochkant</option>
             <option>Ersatzteil</option>
+            <option>Figuren</option>
           </select></div>
         <div><label for="text">Beschreibung (Farbe, Name, Maße …)</label><textarea id="text" required></textarea></div>
         <button class="knopf" type="submit">Wunsch per E-Mail senden</button>
@@ -327,6 +370,76 @@ document.getElementById('wunschform').addEventListener('submit', e => {
   const text = 'Name: ' + v('name') + '\nE-Mail: ' + v('mail') + '\nThema: ' + v('produkt') + '\n\n' + v('text');
   location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(betreff) + '&body=' + encodeURIComponent(text);
 });
+
+
+// Sparten-Filter
+document.querySelectorAll('.sparten button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.sparten button').forEach(x => x.classList.toggle('an', x === b));
+  const s = b.dataset.sparte;
+  document.querySelectorAll('#produktraster .karte').forEach(k => k.hidden = !(s === 'alle' || k.dataset.kat.split(' ').includes(s)));
+  document.getElementById('info-ersatzteile').hidden = s !== 'ersatzteile';
+}));
+
+// ---------- Printy-Animation ----------
+(() => {
+  const B = document.getElementById('buehne'); if (!B) return;
+  const cv = document.getElementById('rauch'), ctx = cv.getContext('2d');
+  const dr = document.getElementById('drucker'), ge = document.getElementById('geist'),
+        wk = document.getElementById('wunschkarte'), nm = document.getElementById('nochmal');
+  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W, H, DPR, teile = [], laeuft = 0, anims = [];
+  const groesse = () => { DPR = Math.min(2, devicePixelRatio || 1); W = B.clientWidth; H = B.clientHeight; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); };
+  addEventListener('resize', groesse); groesse();
+  const FARBEN = ['255,255,255', '255,214,240', '210,200,255', '200,240,255', '255,236,190'];
+  const rauch = (n, stark) => { const x0 = W * .5, y0 = H * .62;
+    for (let k = 0; k < n; k++) { const a = -Math.PI / 2 + (Math.random() - .5) * 1.6, v = (stark ? 2.6 : 1.1) * (0.4 + Math.random());
+      teile.push({ t: 'r', x: x0 + (Math.random() - .5) * W * .12, y: y0, vx: Math.cos(a) * v, vy: Math.sin(a) * v - .6, r: 10 + Math.random() * 18, w: .35 + Math.random() * .3, l: 1, f: FARBEN[k % FARBEN.length] }); } };
+  const funken = (x, y, n) => { for (let k = 0; k < n; k++) { const a = Math.random() * Math.PI * 2, v = 1 + Math.random() * 3.5;
+      teile.push({ t: 's', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 3 + Math.random() * 4, l: 1, f: ['255,201,60', '255,122,26', '255,79,139', '139,92,246', '47,128,255'][k % 5] }); } };
+  const stern = (x, y, r) => { ctx.beginPath(); for (let i = 0; i < 8; i++) { const rr = i % 2 ? r * .38 : r, a = i * Math.PI / 4; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } ctx.closePath(); ctx.fill(); };
+  const schleife = () => { ctx.clearRect(0, 0, W, H);
+    teile = teile.filter(p => p.l > 0);
+    for (const p of teile) {
+      if (p.t === 'r') { p.x += p.vx; p.y += p.vy; p.vx *= .985; p.vy *= .985; p.vy -= .015; p.r += .9; p.l -= .008;
+        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r); g.addColorStop(0, `rgba(${p.f},${p.w * p.l})`); g.addColorStop(1, `rgba(${p.f},0)`);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); }
+      else { p.x += p.vx; p.y += p.vy; p.vy += .03; p.l -= .014; ctx.fillStyle = `rgba(${p.f},${p.l})`; stern(p.x, p.y, p.r * (0.6 + p.l * .6)); }
+    }
+    if (teile.length) requestAnimationFrame(schleife); else laeuft = 0; };
+  const anstossen = () => { if (!laeuft) { laeuft = 1; requestAnimationFrame(schleife); } };
+  const an = (el, kf, o) => { const a = el.animate(kf, Object.assign({ fill: 'forwards', easing: 'cubic-bezier(.2,.8,.2,1)' }, o)); anims.push(a); return a; };
+  const warte = ms => new Promise(r => setTimeout(r, ms));
+  let lauf = 0;
+  async function spielen() {
+    const id = ++lauf; anims.forEach(a => a.cancel()); anims = []; teile = [];
+    ge.classList.remove('schwebt'); nm.classList.remove('da');
+    if (ruhig) { [dr, ge, wk].forEach(e => e.style.opacity = 1); return; }
+    // 1) Drucker landet
+    an(dr, [{ opacity: 0, transform: 'translateY(-60%) scale(.8)' }, { opacity: 1, transform: 'translateY(4%) scale(1.04,.94)', offset: .7 }, { opacity: 1, transform: 'translateY(0) scale(1)' }], { duration: 800, easing: 'cubic-bezier(.3,1.4,.5,1)' });
+    await warte(900); if (id !== lauf) return;
+    // 2) Drucker druckt und wackelt
+    an(dr, [{ transform: 'translateX(0)' }, { transform: 'translateX(-2%) rotate(-1.5deg)' }, { transform: 'translateX(2%) rotate(1.5deg)' }, { transform: 'translateX(-1%)' }, { transform: 'translateX(0)' }], { duration: 260, iterations: 4, easing: 'linear' });
+    rauch(6, false); anstossen();
+    await warte(1000); if (id !== lauf) return;
+    // 3) Rauchwolke
+    rauch(70, true); funken(W * .5, H * .6, 26); anstossen();
+    await warte(350); if (id !== lauf) return;
+    // 4) Printy steigt aus dem Rauch
+    an(ge, [{ opacity: 0, transform: 'translateY(30%) scale(.15)', filter: 'blur(6px) drop-shadow(0 18px 24px rgba(120,60,0,.25))' },
+            { opacity: 1, transform: 'translateY(-4%) scale(1.06)', filter: 'blur(0) drop-shadow(0 18px 24px rgba(120,60,0,.25))', offset: .75 },
+            { opacity: 1, transform: 'translateY(0) scale(1)', filter: 'blur(0) drop-shadow(0 18px 24px rgba(120,60,0,.25))' }], { duration: 1300 });
+    await warte(1500); if (id !== lauf) return;
+    // 5) Wunsch wird erfüllt
+    funken(W * .82, H * .55, 40); anstossen();
+    an(wk, [{ opacity: 0, transform: 'scale(.2) rotate(-20deg)' }, { opacity: 1, transform: 'scale(1.12) rotate(4deg)', offset: .7 }, { opacity: 1, transform: 'scale(1) rotate(0)' }], { duration: 700, easing: 'cubic-bezier(.3,1.5,.5,1)' });
+    await warte(900); if (id !== lauf) return;
+    ge.getAnimations().forEach(a => { a.commitStyles && a.commitStyles(); a.cancel(); });
+    ge.classList.add('schwebt'); nm.classList.add('da');
+  }
+  nm.addEventListener('click', spielen);
+  const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { spielen(); io.disconnect(); } }, { threshold: .4 });
+  (document.readyState === 'complete' ? Promise.resolve() : new Promise(r => addEventListener('load', r))).then(() => io.observe(B));
+})();
 </script>
 </body>
 </html>
