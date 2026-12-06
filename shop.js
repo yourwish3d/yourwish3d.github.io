@@ -19,6 +19,11 @@
   const hell = h => { const v = parseInt(h.slice(1), 16); return (0.299 * (v >> 16) + 0.587 * ((v >> 8) & 255) + 0.114 * (v & 255)) > 170; };
   // Produkte: varianten [Name, Preis, {akzent: true, text: 'Beschriftung'}]; akzent = zweite Farbe (Schrift/Logo)
   const P = {
+    anhaenger:    { name: 'Christbaumanhänger mit Namen', bild: 'img/p-weihnachtsanhaenger.jpg', fk: 'img/fk-weihnachtsanhaenger.png', farbe: 'Basic: Red', akzentName: 'Name & Verzierung', akzentStandard: 'Basic: Jade White',
+                    varianten: [['1 Anhänger', 6.90, { akzent: true, text: 'Name (max. 12 Zeichen)', pflicht: true }], ['3er-Set mit 3 Namen', 17.90, { akzent: true, text: '3 Namen, mit Komma getrennt', pflicht: true }]] },
+    lichthaus:    { name: 'Winter-Lichthaus', bild: 'img/p-lichthaus.jpg', fk: 'img/fk-lichthaus.png', farbe: 'Basic: Red', akzentName: 'Dach (Schnee)', akzentStandard: 'Basic: Jade White', varianten: [['Lichthaus (ohne Teelicht)', 24.90, { akzent: true }]] },
+    flocken:      { name: 'Schneeflocken-Set', bild: 'img/p-schneeflocken.jpg', fk: 'img/fk-schneeflocken.png', farbe: 'Basic: Jade White', varianten: [['6 Schneeflocken', 12.90]] },
+    klickslider:  { name: 'Klick-Slider Fidget', bild: 'img/p-klick-slider.jpg', fk: 'img/fk-klick-slider.png', farbe: 'Basic: Cyan', varianten: [['Klick-Slider', 7.90]] },
     kartenetui:   { name: 'Kartenetui für 20 Karten', bild: 'img/p-kartenetui-orange.jpg', fk: 'img/fk-kartenetui.png', farbe: 'Basic: Orange', akzentName: 'Logo-/Schriftfarbe',
                     varianten: [['Standard mit Logo', 9.90], ['Mit Name / Gravur', 14.90, { text: 'Name oder Gravur (max. 20 Zeichen)' }], ['Zweifarbig', 17.90, { akzent: true, text: 'Name (optional, max. 20 Zeichen)' }]] },
     popup:        { name: 'Pop-up-Kartenetui', bild: 'img/p-popup-etui.jpg', fk: 'img/fk-popup.png', farbe: 'Basic: Black', varianten: [['Pop-up-Kartenetui', 11.90]] },

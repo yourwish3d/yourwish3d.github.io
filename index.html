@@ -153,7 +153,7 @@ footer a{color:#fff;margin-right:18px;text-decoration:none;font-weight:700}
 footer img{height:40px;width:auto;opacity:.95}
 footer small{display:block;margin-top:8px;opacity:.75}
 </style>
-<link rel="stylesheet" href="shop.css?v=20261206c">
+<link rel="stylesheet" href="shop.css?v=20261206d">
 </head>
 <body>
 
@@ -204,14 +204,32 @@ footer small{display:block;margin-top:8px;opacity:.75}
     <p class="unter">Fertig entwickelt und sofort bestellbar – auf Wunsch in deiner Farbe oder mit deinem Namen.</p>
     <div class="sparten" role="tablist">
       <button class="an" data-sparte="alle">Alle</button>
+      <button data-sparte="weihnachten">🎄 Weihnachten</button>
       <button data-sparte="nuetzlich">🏠 Nützliches</button>
       <button data-sparte="geschenke">🎁 Geschenke &amp; Personalisiert</button>
       <button data-sparte="schmuck">💎 Schmuck &amp; Accessoires</button>
       <button data-sparte="figuren">🧚 Figuren &amp; Deko</button>
+      <button data-sparte="spielzeug">🧩 Spielzeug &amp; Fidgets</button>
       <button data-sparte="ersatzteile">🔧 Ersatzteile</button>
     </div>
     <p class="sparten-info" id="info-ersatzteile" hidden>Kaputt, verloren, nicht mehr lieferbar? Schick uns ein Foto mit Maßen – oder bring das alte Teil in Lünen vorbei. Wir messen nach, konstruieren es neu und drucken es dir. Der genaue Preis kommt mit dem Angebot.</p>
     <div class="raster" id="produktraster">
+      <article class="karte" data-kat="weihnachten geschenke">
+        <div class="bild"><img src="img/p-weihnachtsanhaenger.jpg" alt="Roter Christbaumanhänger mit dem Namen Emma in Weiß" loading="lazy"></div>
+        <div class="text"><span class="etikett neu">Weihnachten</span><h3>Christbaumanhänger mit Namen</h3><p>Kugel-Anhänger mit Wunschname, Schneeflocke und Sternen – zweifarbig, in deinen Farben. Schön als Geschenkanhänger oder für jeden in der Familie.</p><ul class="preise"><li>1 Anhänger <b>6,90 €</b></li><li>3er-Set mit 3 Namen <b>17,90 €</b></li></ul><a class="knopf" href="#" data-shop="anhaenger">Farbe wählen &amp; bestellen</a></div>
+      </article>
+      <article class="karte" data-kat="weihnachten figuren">
+        <div class="bild"><img src="img/p-lichthaus.jpg" alt="Rotes Winterhäuschen mit weißem Schneedach und Fenstern" loading="lazy"></div>
+        <div class="text"><span class="etikett neu">Weihnachten</span><h3>Winter-Lichthaus</h3><p>Häuschen mit Sprossenfenstern, Herz und Sternen – einfach über ein LED-Teelicht stellen, dann leuchtet es von innen. Dach mit Schneekante in Wunschfarbe.</p><span class="preis">24,90 €</span><a class="knopf" href="#" data-shop="lichthaus">Farbe wählen &amp; bestellen</a></div>
+      </article>
+      <article class="karte" data-kat="weihnachten">
+        <div class="bild"><img src="img/p-schneeflocken.jpg" alt="Drei weiße Schneeflocken-Anhänger auf Holz" loading="lazy"></div>
+        <div class="text"><span class="etikett neu">Weihnachten</span><h3>Schneeflocken-Set</h3><p>6 verschiedene Schneeflocken mit Öse (Ø 6 cm) – für Baum, Fenster oder Geschenke. Toll in Weiß, Silber-Seide oder Glitzer.</p><span class="preis">12,90 €</span><a class="knopf" href="#" data-shop="flocken">Farbe wählen &amp; bestellen</a></div>
+      </article>
+      <article class="karte" data-kat="spielzeug geschenke">
+        <div class="bild"><img src="img/p-klick-slider.jpg" alt="Blauer Klick-Slider-Fidget mit Schieber" loading="lazy"></div>
+        <div class="text"><span class="etikett neu">Trend</span><h3>Klick-Slider Fidget</h3><p>Schieber hin und her – alle 7 mm ein sattes Klick. In einem Stück gedruckt, nichts kann verloren gehen. Für Schreibtisch und Hosentasche.</p><span class="preis">7,90 €</span><a class="knopf" href="#" data-shop="klickslider">Farbe wählen &amp; bestellen</a></div>
+      </article>
       <article class="karte" data-kat="geschenke nuetzlich">
         <div class="bild"><img src="img/p-kartenetui-orange.jpg" alt="Kartenetui für 20 Karten, orange, mit Logo" loading="lazy"></div>
         <div class="text"><span class="etikett ">Bestseller</span><h3>Kartenetui für 20 Karten</h3><p>Klappbox mit Scharnier und sicherem Verschluss – für Kredit-, Kunden- oder Visitenkarten.</p><ul class="preise"><li>Standard mit Logo <b>9,90 €</b></li><li>Mit Name / Gravur <b>14,90 €</b></li><li>Zweifarbig <b>17,90 €</b></li></ul><a class="knopf" href="#" data-shop="kartenetui">Farbe wählen &amp; bestellen</a></div>
@@ -446,6 +464,6 @@ document.querySelectorAll('.sparten button').forEach(b => b.addEventListener('cl
   (document.readyState === 'complete' ? Promise.resolve() : new Promise(r => addEventListener('load', r))).then(() => io.observe(B));
 })();
 </script>
-<script src="shop.js?v=20261206c" defer></script>
+<script src="shop.js?v=20261206d" defer></script>
 </body>
 </html>
