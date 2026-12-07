@@ -2,7 +2,7 @@
    Kein Server nötig: PayPal schickt Kimberley nach jeder Zahlung eine Mail mit allen Positionen, Farben und der Lieferadresse. */
 (() => {
   // ► PayPal-Client-ID (Live) aus dem PayPal-Geschäftskonto eintragen – solange leer, läuft die Kasse als Bestellung per E-Mail.
-  const PAYPAL_CLIENT_ID = '';
+  const PAYPAL_CLIENT_ID = 'BAA7ybQ9sTIi5CBHxiZuJK_Zi_u_O6sv8H8M_uhxwsr0KBm3NPqcV4q6tHX24LkPXrV0oED-JRQszA3Nek';
   const MAIL = 'yourwish3d@gmail.com';
   const VERSAND = 4.95;          // pauschal innerhalb Deutschlands
   const ABHOL_RABATT = 0.05;     // 5 % Rabatt bei Abholung in Lünen
