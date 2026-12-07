@@ -50,7 +50,9 @@
     lithophanie:  { name: 'Foto-Lithophanie 10×15 im Leuchtkasten', bild: 'img/p-lithophanie.jpg', fk: 'img/fk-lithophanie.png', farbe: 'Basic: Red', farbName: 'Sockelfarbe',
                     varianten: [['Lithophanie mit Leuchtkasten & Sockel', 39.90, { text: 'Spruch für den Sockel (max. 20 Zeichen)' }], ['Nur Lithophanie-Bild 10×15', 14.90]] },
     bierkasten:   { name: 'Batterie-Bierkasten', bild: 'img/p-batterie-bierkasten.jpg', fk: 'img/fk-batterie-bierkasten.png', farbe: 'Matte: Marine Blue', akzentName: 'Schriftfarbe', akzentStandard: 'Basic: Jade White',
-                    varianten: [['AA (20 Stück)', 9.90, { akzent: true }], ['AAA (20 Stück)', 8.90, { akzent: true, bild: 'img/p-batterie-bierkasten-aaa.jpg', fk: 'img/fk-batterie-bierkasten-aaa.png' }], ['Set AA + AAA', 16.90, { akzent: true, bild: 'img/p-batterie-bierkasten-set.jpg', fk: 'img/fk-batterie-bierkasten-set.png' }]] }
+                    varianten: [['AA (20 Stück)', 9.90, { akzent: true }], ['AAA (20 Stück)', 8.90, { akzent: true, bild: 'img/p-batterie-bierkasten-aaa.jpg', fk: 'img/fk-batterie-bierkasten-aaa.png' }], ['Set AA + AAA', 16.90, { akzent: true, bild: 'img/p-batterie-bierkasten-set.jpg', fk: 'img/fk-batterie-bierkasten-set.png' }]] },
+    bierkiste:    { name: 'Bierkiste für eine Flasche', bild: 'img/p-bierkiste-1-flasche.jpg', fk: 'img/fk-bierkiste-1-flasche.png', farbe: 'Matte: Sky Blue', farbName: 'Kistenfarbe',
+                    varianten: [['Bierkiste (ohne Flasche)', 29.90], ['Mit Name statt „PROST!“', 34.90, { text: 'Name für den Griffrand (max. 12 Zeichen)', pflicht: true }]] }
   };
   const eur = v => v.toFixed(2).replace('.', ',') + ' €';
   const hex = n => (FARBE[n] || { hex: '#ccc' }).hex;
