@@ -54,6 +54,10 @@
   };
   const eur = v => v.toFixed(2).replace('.', ',') + ' €';
   const hex = n => (FARBE[n] || { hex: '#ccc' }).hex;
+  // Einzelanfertigung (kein Widerrufsrecht, § 312g Abs. 2 Nr. 1 BGB): nur bei Name/Gravur/Spruch oder eigenem Foto/Motiv – reine Farb-/Varianten-Auswahl bleibt widerrufbar
+  const istEinzel = (opt, text, motiv) => !!((text && /name|gravur|spruch/i.test((opt || {}).text || '')) || /eigenes foto|eigenes motiv/i.test(motiv || ''));
+  const einzelVon = p => p.einzel ?? istEinzel((P[p.id].varianten[p.v ?? 0] || [])[2], p.text, p.motiv);
+  const WR_TEXT = 'Einzelanfertigung nach deinen Vorgaben – kein Widerrufsrecht';
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   // ---------- Warenkorb (im Browser gemerkt) ----------
@@ -140,6 +144,7 @@
             `<div class="konf-gruppe"><b>${esc(p.farbName || 'Hauptfarbe')}</b>${farbknoepfe(st.farbe, 'farbe')}<div class="farbname">${esc(st.farbe)}</div></div>`}
           ${opt.akzent ? `<div class="konf-gruppe"><b>${esc(p.akzentName || 'Schriftfarbe')}</b>${farbknoepfe(st.akzent, 'akzent')}<div class="farbname">${esc(st.akzent)}</div></div>` : ''}
           ${opt.text ? `<div class="konf-gruppe"><b>${esc(opt.text)}${opt.pflicht ? '' : ' <small>(optional)</small>'}</b><input type="text" maxlength="40" value="${esc(st.text)}" id="konf-text"></div>` : ''}
+          <p class="konf-widerruf" id="konf-wr" ${istEinzel(opt, st.text, motiv && motiv[0]) ? '' : 'hidden'}>⚠ ${WR_TEXT} (§ 312g Abs. 2 Nr. 1 BGB).</p>
           <div class="konf-gruppe"><b>Menge</b><div class="menge"><button type="button" data-m="-1">−</button><span>${st.menge}</span><button type="button" data-m="1">+</button></div></div>
           <div class="konf-los"><button class="knopf" id="konf-rein">In den Warenkorb</button><a href="#" id="konf-korb" style="font-weight:800;color:var(--orange-d)">${korb.length ? 'Zum Warenkorb ›' : ''}</a></div>
           <p class="konf-hinweis">Endpreis, gemäß § 19 UStG ohne Umsatzsteuer · zzgl. ${eur(VERSAND)} Versand oder kostenlos in Lünen abholen (dann 5 % Rabatt) · Lieferzeit ca. 14 Tage.</p>
@@ -150,12 +155,12 @@
       inhalt.querySelectorAll('.farben button').forEach(b => b.onclick = () => { st[b.dataset.art] = b.dataset.farbe; zeichnen(); });
       inhalt.querySelectorAll('.farbreiter button').forEach(b => b.onclick = () => { st.tab[b.dataset.art] = b.dataset.tab; zeichnen(); });
       inhalt.querySelectorAll('.menge button').forEach(b => b.onclick = () => { st.menge = Math.max(1, Math.min(20, st.menge + +b.dataset.m)); zeichnen(); });
-      const t = inhalt.querySelector('#konf-text'); if (t) t.oninput = () => { st.text = t.value; };
+      const t = inhalt.querySelector('#konf-text'); if (t) t.oninput = () => { st.text = t.value; const wr = inhalt.querySelector('#konf-wr'); if (wr) wr.hidden = !istEinzel(opt, st.text.trim(), motiv && motiv[0]); };
       const w = inhalt.querySelector('#konf-wahl'); if (w) w.onchange = () => { st.wahl = +w.value; zeichnen(); };
       inhalt.querySelector('#konf-korb').onclick = e => { e.preventDefault(); zeigeKorb(); };
       inhalt.querySelector('#konf-rein').onclick = () => {
         if (opt.pflicht && !st.text.trim()) { t.focus(); t.style.borderColor = '#d32f2f'; return; }
-        korb.push({ id, v: st.v, variante: vn, preis, farbe: p.festeFarbe || st.farbe, akzent: opt.akzent ? st.akzent : '', text: opt.text ? st.text.trim() : '', motiv: motiv ? motiv[0] : '', g: st.g, menge: st.menge });
+        korb.push({ id, v: st.v, variante: vn, preis, farbe: p.festeFarbe || st.farbe, akzent: opt.akzent ? st.akzent : '', text: opt.text ? st.text.trim() : '', motiv: motiv ? motiv[0] : '', g: st.g, menge: st.menge, einzel: istEinzel(opt, opt.text ? st.text.trim() : '', motiv && motiv[0]) });
         merken(); korbKnopf.classList.remove('huepf'); void korbKnopf.offsetWidth; korbKnopf.classList.add('huepf');
         zeigeKorb();
       };
@@ -176,7 +181,7 @@
     const s = summen();
     inhalt.innerHTML = `<div class="korb"><h3>🛒 Dein Warenkorb</h3>
       ${korb.length ? korb.map((p, i) => `<div class="korb-pos"><img src="${P[p.id].bild}" alt="">
-          <div><b>${p.menge}× ${esc(P[p.id].name)}</b><small>${esc(p.variante)}</small><small>${esc(details(p))}</small><button class="weg" data-i="${i}">Entfernen</button></div>
+          <div><b>${p.menge}× ${esc(P[p.id].name)}</b><small>${esc(p.variante)}</small><small>${esc(details(p))}</small>${einzelVon(p) ? `<small class="wr">⚠ ${WR_TEXT}</small>` : ''}<button class="weg" data-i="${i}">Entfernen</button></div>
           <b>${eur(p.preis * p.menge)}</b></div>`).join('') : '<p class="leer">Noch leer – such dir etwas Schönes aus!</p>'}
       ${korb.length ? `
       <div class="lieferart">
@@ -190,7 +195,7 @@
         <div class="gesamt"><span>Gesamt</span><span>${eur(s.gesamt)}</span></div>
         <small style="color:#777">Endpreis – gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Lieferzeit ca. 14 Tage.</small>
       </div>
-      <label class="rechtlich"><input type="checkbox" id="agb-ok"> <span>Ich habe die <a href="agb.html" target="_blank">AGB</a> und die <a href="widerruf.html" target="_blank">Widerrufsbelehrung</a> gelesen. Mir ist bekannt, dass für Artikel mit Wunschfarbe oder Beschriftung, die eigens für mich angefertigt werden, kein Widerrufsrecht besteht.</span></label>
+      <label class="rechtlich"><input type="checkbox" id="agb-ok"> <span>Ich habe die <a href="agb.html" target="_blank">AGB</a> und die <a href="widerruf.html" target="_blank">Widerrufsbelehrung</a> gelesen. Mir ist bekannt, dass für Artikel mit Namen, Gravur oder eigenem Foto/Motiv, die eigens für mich angefertigt werden (im Warenkorb mit ⚠ markiert), kein Widerrufsrecht besteht.</span></label>
       ${PAYPAL_CLIENT_ID ? `<p style="font-weight:800;margin:8px 0 0">Zahlungspflichtig bestellen mit:</p><div id="paypal-knoepfe" class="gesperrt"></div>`
         : `<div class="zahl-info">Die Online-Zahlung (PayPal & Kreditkarte) wird gerade freigeschaltet. Bis dahin schick uns die Bestellung einfach per E-Mail – du bekommst sofort eine Bestätigung mit Zahlungslink.</div>
            <div class="konf-los"><button class="knopf" id="mail-bestellen" disabled style="opacity:.5">Bestellung per E-Mail senden</button></div>`}
@@ -207,7 +212,7 @@
     const mb = inhalt.querySelector('#mail-bestellen');
     if (mb) mb.onclick = () => {
       const s2 = summen();
-      const zeilen = korb.map(p => `${p.menge}× ${P[p.id].name} – ${p.variante} – ${details(p)} – ${eur(p.preis * p.menge)}`);
+      const zeilen = korb.map(p => `${p.menge}× ${P[p.id].name} – ${p.variante} – ${details(p)} – ${eur(p.preis * p.menge)}${einzelVon(p) ? ' – EINZELANFERTIGUNG (kein Widerruf)' : ''}`);
       const body = `Hallo Your Wish 3D,\n\nich möchte bestellen:\n\n${zeilen.join('\n')}\n\nZwischensumme: ${eur(s2.waren)}\n${s2.rabatt ? `Abholrabatt 5 %: −${eur(s2.rabatt)}\n` : ''}Versand: ${s2.versand ? eur(s2.versand) : 'Abholung in Lünen'}\nGesamt: ${eur(s2.gesamt)}\n\n${lieferung === 'versand' ? 'Lieferadresse:\n\n' : ''}Name:\n\nViele Grüße\n\n— bitte diese Zeile nicht löschen —\n${auftragscode(s2)}`;
       location.href = `mailto:${MAIL}?subject=${encodeURIComponent('Bestellung über yourwish3d.github.io')}&body=${encodeURIComponent(body)}`;
     };
@@ -219,7 +224,7 @@
   const auftragscode = s => {
     const daten = { nr: 'YW3D-' + new Date().toISOString().slice(2, 10).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(),
       datum: new Date().toISOString(), lieferung, summen: s,
-      pos: korb.map(p => ({ id: p.id, v: p.v ?? Math.max(0, P[p.id].varianten.findIndex(v => v[0] === p.variante)), variante: p.variante, farbe: p.farbe, akzent: p.akzent, text: p.text, motiv: p.motiv || "", groesse: p.g ?? null, menge: p.menge, preis: p.preis })) };
+      pos: korb.map(p => ({ id: p.id, v: p.v ?? Math.max(0, P[p.id].varianten.findIndex(v => v[0] === p.variante)), variante: p.variante, farbe: p.farbe, akzent: p.akzent, text: p.text, motiv: p.motiv || "", groesse: p.g ?? null, menge: p.menge, preis: p.preis, widerruf: !einzelVon(p) })) };
     return 'YW3D1:' + btoa(unescape(encodeURIComponent(JSON.stringify(daten)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   };
 
@@ -248,7 +253,7 @@
               item_total: { currency_code: 'EUR', value: s.waren.toFixed(2) },
               shipping: { currency_code: 'EUR', value: s.versand.toFixed(2) },
               discount: { currency_code: 'EUR', value: s.rabatt.toFixed(2) } } },
-            items: korb.map(p => ({ name: `${P[p.id].name} – ${p.variante}`.slice(0, 127), description: details(p).slice(0, 127) || undefined,
+            items: korb.map(p => ({ name: `${P[p.id].name} – ${p.variante}`.slice(0, 127), description: ((einzelVon(p) ? 'EINZELANF. kein Widerruf · ' : '') + details(p)).slice(0, 127) || undefined,
               sku: `${p.id}|${p.v ?? Math.max(0, P[p.id].varianten.findIndex(v => v[0] === p.variante))}`, quantity: String(p.menge), unit_amount: { currency_code: 'EUR', value: p.preis.toFixed(2) }, category: 'PHYSICAL_GOODS' }))
           }]
         });

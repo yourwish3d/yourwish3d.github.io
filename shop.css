@@ -79,3 +79,6 @@
 .konf-wahl{width:100%;border:2px solid #eee;border-radius:12px;padding:10px 12px;font:inherit;font-weight:700;background:#fff}
 .konf-wahl:focus{border-color:var(--orange,#ff7a1a);outline:0}
 .konf-notiz{display:block;margin-top:6px}
+
+.konf-widerruf{margin:6px 0 10px;padding:8px 10px;border-radius:10px;background:#fff4e5;border:1px solid #ffc98a;color:#8a4b00;font-size:.85rem;font-weight:700}
+.korb-pos small.wr{color:#b35900;font-weight:800}
