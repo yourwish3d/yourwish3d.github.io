@@ -61,7 +61,7 @@
                     groessen: [['S · ca. 13 × 7 × 6 cm', 19.90, 19.90, { bild: 'img/p-waffenkiste-s.jpg', fk: 'img/fk-waffenkiste-s.png' }], ['M · ca. 19 × 9 × 7 cm', 34.90, 34.90, { bild: 'img/p-waffenkiste-m.jpg', fk: 'img/fk-waffenkiste-m.png' }],
                                ['L · ca. 24 × 10 × 8 cm', 49.90, 49.90, { bild: 'img/p-waffenkiste-l.jpg', fk: 'img/fk-waffenkiste-l.png' }]],
                     varianten: [['Aufdruck „SPECIAL CARGO“', 0], ['Mit Wunschtext', 3.00, { text: 'Wunschtext statt „SPECIAL CARGO“ (max. 16 Zeichen)', pflicht: true }]] },
-    namensperlen: { name: 'Namenskette mit Riesen-Buchstabenperlen', bild: 'img/p-namensperlen.jpg', vorschau: 'perlen', farbe: 'Basic: Jade White', farbName: 'Perlenfarbe',
+    namensperlen: { name: 'Namenskette mit Riesen-Buchstabenperlen', bild: 'img/p-namensperlen.jpg', vorschau: 'perlen', info: 'Ohne Band: Die Kette kommt ohne Schnur. Ein handelsüblicher Schnürsenkel passt durch die Löcher (Ø 6,5 mm bei 5 cm, 8 mm bei 10 cm, 10 mm bei 15 cm).', farbe: 'Basic: Jade White', farbName: 'Perlenfarbe',
                     akzentName: 'Buchstabenfarbe', akzentStandard: 'Basic: Black', drittName: 'Endstücke & Zwischenperlen', drittStandard: 'Basic: Purple',
                     listeName: 'Endstücke', liste: [['Herzen'], ['Sterne'], ['Blumen'], ['Kronen'], ['Wolken'], ['Kleeblätter']],
                     varianten: [['5 cm Perlen', 6.00, { akzent: true, dritt: true, text: 'Name (max. 12 Buchstaben)', pflicht: true, proZeichen: 3.50, maxZeichen: 12, d: 5 }],
@@ -225,6 +225,7 @@
           ${opt.akzent ? `<div class="konf-gruppe"><b>${esc(p.akzentName || 'Schriftfarbe')}</b>${farbknoepfe(st.akzent, 'akzent')}<div class="farbname">${esc(st.akzent)}</div></div>` : ''}
           ${opt.dritt ? `<div class="konf-gruppe"><b>${esc(p.drittName || 'Drittfarbe')}</b>${farbknoepfe(st.dritt, 'dritt')}<div class="farbname">${esc(st.dritt)}</div></div>` : ''}
           ${opt.text ? `<div class="konf-gruppe"><b>${esc(opt.text)}${opt.pflicht ? '' : ' <small>(optional)</small>'}</b><input type="text" maxlength="${opt.maxZeichen ? opt.maxZeichen + 4 : 40}" value="${esc(st.text)}" id="konf-text" ${opt.proZeichen ? 'style="text-transform:uppercase;letter-spacing:.12em;font-weight:800" autocomplete="off"' : ''}>${opt.proZeichen ? '<small class="konf-notiz">Buchstaben A–Z, Ä Ö Ü, Zahlen, ♥ und Leerzeichen</small>' : ''}</div>` : ''}
+          ${p.info ? `<p class="konf-notiz" style="margin:0 0 10px"><b>ℹ</b> ${esc(p.info)}</p>` : ''}
           <p class="konf-widerruf" id="konf-wr" ${istEinzel(opt, st.text, motiv && motiv[0]) ? '' : 'hidden'}>⚠ ${WR_TEXT} (§ 312g Abs. 2 Nr. 1 BGB).</p>
           <div class="konf-gruppe"><b>Menge</b><div class="menge"><button type="button" data-m="-1">−</button><span>${st.menge}</span><button type="button" data-m="1">+</button></div></div>
           <div class="konf-los"><button class="knopf" id="konf-rein">In den Warenkorb</button><a href="#" id="konf-korb" style="font-weight:800;color:var(--orange-d)">${korb.length ? 'Zum Warenkorb ›' : ''}</a></div>
