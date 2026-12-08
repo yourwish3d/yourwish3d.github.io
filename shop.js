@@ -61,6 +61,11 @@
                     groessen: [['S · ca. 13 × 7 × 6 cm', 19.90, 19.90, { bild: 'img/p-waffenkiste-s.jpg', fk: 'img/fk-waffenkiste-s.png' }], ['M · ca. 19 × 9 × 7 cm', 34.90, 34.90, { bild: 'img/p-waffenkiste-m.jpg', fk: 'img/fk-waffenkiste-m.png' }],
                                ['L · ca. 24 × 10 × 8 cm', 49.90, 49.90, { bild: 'img/p-waffenkiste-l.jpg', fk: 'img/fk-waffenkiste-l.png' }]],
                     varianten: [['Aufdruck „SPECIAL CARGO“', 0], ['Mit Wunschtext', 3.00, { text: 'Wunschtext statt „SPECIAL CARGO“ (max. 16 Zeichen)', pflicht: true }]] },
+    namensperlen: { name: 'Namenskette mit Riesen-Buchstabenperlen', bild: 'img/p-namensperlen.jpg', vorschau: 'perlen', farbe: 'Basic: Jade White', farbName: 'Perlenfarbe',
+                    akzentName: 'Buchstabenfarbe', akzentStandard: 'Basic: Black', drittName: 'Herzen & Zwischenperlen', drittStandard: 'Basic: Purple',
+                    varianten: [['5 cm Perlen (Rucksack, Tasche)', 6.00, { akzent: true, dritt: true, text: 'Name (max. 12 Buchstaben)', pflicht: true, proZeichen: 3.50, maxZeichen: 12, d: 5 }],
+                                ['10 cm Perlen (Kinderzimmer, Tür)', 14.90, { akzent: true, dritt: true, text: 'Name (max. 10 Buchstaben)', pflicht: true, proZeichen: 8.90, maxZeichen: 10, d: 10 }],
+                                ['15 cm Perlen (XXL-Wanddeko)', 29.90, { akzent: true, dritt: true, text: 'Name (max. 8 Buchstaben)', pflicht: true, proZeichen: 19.90, maxZeichen: 8, d: 15 }]] },
     kistenstaender: { name: 'Kistenständer für Batterie-Bierkästen', bild: 'img/p-kistenstaender.jpg', fk: 'img/fk-kistenstaender.png', farbe: 'Basic: Black', farbName: 'Ständerfarbe', akzentName: 'Kastenfarbe', akzentStandard: 'Matte: Marine Blue',
                     varianten: [['Set groß: Ständer + 4 AA-Kästen (20er)', 54.90, { akzent: true }], ['Set Mini: Ständer + 4 AAA-Kästen (12er)', 37.90, { akzent: true, bild: 'img/p-kistenstaender-mini.jpg', fk: 'img/fk-kistenstaender-mini.png' }],
                                 ['Ständer groß (ohne Kästen)', 24.90, { bild: 'img/p-kistenstaender-leer.jpg', fk: 'img/fk-kistenstaender-leer.png' }], ['Ständer Mini (ohne Kästen)', 16.90, { bild: 'img/p-kistenstaender-mini-leer.jpg', fk: 'img/fk-kistenstaender-mini-leer.png' }]] },
@@ -70,7 +75,7 @@
   const eur = v => v.toFixed(2).replace('.', ',') + ' €';
   const hex = n => (FARBE[n] || { hex: '#ccc' }).hex;
   // Einzelanfertigung (kein Widerrufsrecht, § 312g Abs. 2 Nr. 1 BGB): nur bei Name/Gravur/Spruch oder eigenem Foto/Motiv – reine Farb-/Varianten-Auswahl bleibt widerrufbar
-  const istEinzel = (opt, text, motiv) => !!((text && /name|gravur|spruch/i.test((opt || {}).text || '')) || /eigenes foto|eigenes motiv/i.test(motiv || ''));
+  const istEinzel = (opt, text, motiv) => !!((text && /name|gravur|spruch|wunschtext/i.test((opt || {}).text || '')) || /eigenes foto|eigenes motiv/i.test(motiv || ''));
   const einzelVon = p => p.einzel ?? istEinzel((P[p.id].varianten[p.v ?? 0] || [])[2], p.text, p.motiv);
   const WR_TEXT = 'Einzelanfertigung nach deinen Vorgaben – kein Widerrufsrecht';
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -126,10 +131,59 @@
     c.putImageData(out, 0, 0);
   }
 
+  // ---------- Live-Vorschau Namenskette (gezeichnet statt Foto) ----------
+  const zeichenVon = t => [...String(t).toUpperCase()].filter(c => /[A-Z0-9ÄÖÜ&♥ ]/.test(c));
+  const buchstaben = t => zeichenVon(t).filter(c => c !== ' ').length;
+  function perlenVorschau(cv, st, opt) {
+    if (!cv) return; const c = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#fff6ee'); g.addColorStop(1, '#f1ecfb'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    const name = zeichenVon(st.text.trim() || 'NAME'), n = name.length;
+    const P1 = hex(st.farbe), A1 = hex(st.akzent), D1 = hex(st.dritt);
+    // Kette: Herz · (Zwischenperle · Buchstabe)* · Zwischenperle · Herz  – in Einheiten des Perlendurchmessers
+    const teile = [['herz', 0.95]]; name.forEach(ch => { teile.push(['zw', 0.32]); teile.push(ch === ' ' ? ['leer', 0.45] : ['perle', 1, ch]); }); teile.push(['zw', 0.32]); teile.push(['herz', 0.95]);
+    const summe = teile.reduce((s, t) => s + t[1], 0);
+    const zeilen = summe > 11.5 ? 3 : summe > 5.5 ? 2 : 1;   // Kette in Bögen untereinander, damit die Perlen groß bleiben
+    // Umbruch jeweils an der Zwischenperle, die am nächsten an 1/zeilen, 2/zeilen … der Länge liegt
+    const pos = []; let lauf = 0; teile.forEach((t, i) => { if (t[0] === 'zw') pos.push([i, lauf + t[1] / 2]); lauf += t[1]; });
+    const schnitte = []; for (let k = 1; k < zeilen; k++) { const z = summe * k / zeilen; const best = pos.filter(p => !schnitte.includes(p[0])).sort((a, b) => Math.abs(a[1] - z) - Math.abs(b[1] - z))[0]; if (best) schnitte.push(best[0]); }
+    schnitte.sort((a, b) => a - b); const proZeile = []; let von = 0;
+    schnitte.forEach(sx => { proZeile.push(teile.slice(von, sx + 1)); von = sx + 1; }); proZeile.push(teile.slice(von));
+    const maxL = Math.max(...proZeile.map(z => z.reduce((s, t) => s + t[1], 0)));
+    const d = Math.min((W - 70) / maxL, (H - 120) / (zeilen * 1.35), 200);
+    const schatten = (x, y, r) => { c.save(); c.fillStyle = 'rgba(70,40,90,.16)'; c.beginPath(); c.ellipse(x + r * 0.12, y + r * 1.02, r * 0.9, r * 0.18, 0, 0, 7); c.fill(); c.restore(); };
+    const kugel = (x, y, r, farbe) => {   // flache Scheibe von vorn: Rand dunkler, sanfter Glanz oben links
+      c.fillStyle = farbe; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+      c.strokeStyle = 'rgba(0,0,0,.18)'; c.lineWidth = r * 0.09; c.beginPath(); c.arc(x, y, r * 0.955, 0, 7); c.stroke();
+      const rg = c.createRadialGradient(x - r * .45, y - r * .5, r * .05, x - r * .2, y - r * .25, r * 1.1); rg.addColorStop(0, 'rgba(255,255,255,.55)'); rg.addColorStop(.5, 'rgba(255,255,255,0)'); rg.addColorStop(1, 'rgba(0,0,0,.10)');
+      c.fillStyle = rg; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
+    const herz = (x, y, s, farbe, rot) => { c.save(); c.translate(x, y); c.rotate(rot); c.scale(s / 100, s / 100); c.beginPath(); c.moveTo(0, 38);
+      c.bezierCurveTo(-60, 0, -48, -46, -14, -42); c.bezierCurveTo(-4, -41, 0, -32, 0, -26); c.bezierCurveTo(0, -32, 4, -41, 14, -42); c.bezierCurveTo(48, -46, 60, 0, 0, 38); c.closePath();
+      c.fillStyle = farbe; c.fill(); const rg = c.createRadialGradient(-20, -25, 4, 0, 0, 60); rg.addColorStop(0, 'rgba(255,255,255,.55)'); rg.addColorStop(1, 'rgba(0,0,0,.25)'); c.fillStyle = rg; c.fill(); c.restore(); };
+    proZeile.forEach((z, zi) => {
+      const L = z.reduce((s, t) => s + t[1], 0) * d; let x = (W - L) / 2;
+      const y0 = (H - 60) * (zi + 0.5) / zeilen + 10, bogen = d * 0.12;
+      const yAt = xx => y0 + bogen * (1 - Math.pow((xx - W / 2) / (L / 2 + 1), 2)) - bogen * 0.5;
+      c.strokeStyle = 'rgba(60,50,70,.55)'; c.lineWidth = Math.max(2, d * 0.03); c.beginPath();
+      for (let xx = x; xx <= x + L; xx += 4) xx === x ? c.moveTo(xx, yAt(xx)) : c.lineTo(xx, yAt(xx)); c.stroke();
+      z.forEach(([art, b, ch], i) => {
+        const w = b * d, cx = x + w / 2, cy = yAt(cx);
+        if (art === 'perle') { schatten(cx, cy, w / 2); kugel(cx, cy, w / 2 * 0.97, P1);
+          c.fillStyle = A1; c.font = `900 ${Math.round(w * 0.56)}px "Nunito","Arial Black",sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(ch, cx, cy + w * 0.03); }
+        else if (art === 'zw') { c.fillStyle = D1; const ww = w * 0.8, hh = d * 0.3; c.beginPath(); c.roundRect(cx - ww / 2, cy - hh / 2, ww, hh, ww * 0.35); c.fill();
+          c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(cx - ww / 2 + 2, cy - hh / 2 + 2, ww - 4, hh * 0.25); }
+        else if (art === 'herz') { schatten(cx, cy, w / 2.2); herz(cx, cy, w * 1.05, D1, (i === 0 ? -1 : 1) * 0.35); }
+        x += w;
+      });
+    });
+    const lang = Math.round(summe * (opt.d || 5) + 10);
+    c.fillStyle = 'rgba(31,35,64,.72)'; c.font = '700 22px "Nunito",sans-serif'; c.textAlign = 'center';
+    c.fillText(`Perlen Ø ${opt.d || 5} cm · Kette ca. ${lang} cm lang`, W / 2, H - 34);
+  }
+
   // ---------- Bestellmenü je Produkt ----------
   function konfigurieren(id) {
     const p = P[id]; if (!p) return;
-    const st = { v: 0, farbe: p.farbe || 'Basic: Black', akzent: p.akzentStandard || 'Basic: Jade White', text: '', menge: 1, tab: {}, g: 0, wahl: p.liste ? (p.listeStart || 0) : -1 };
+    const st = { v: 0, farbe: p.farbe || 'Basic: Black', akzent: p.akzentStandard || 'Basic: Jade White', dritt: p.drittStandard || 'Basic: Purple', text: '', menge: 1, tab: {}, g: 0, wahl: p.liste ? (p.listeStart || 0) : -1 };
     if (p.liste && window.__ywStartMotiv != null) { st.wahl = window.__ywStartMotiv; window.__ywStartMotiv = null; }
     const farbknoepfe = (wert, art) => {
       const aktiv = st.tab[art] || (FARBE[wert] || {}).gruppe || 'Basic';
@@ -140,43 +194,54 @@
     const zeichnen = () => {
       const [vn0, preis0, opt = {}] = p.varianten[st.v];
       const gr = p.groessen ? p.groessen[st.g] : null;
-      const preis = Math.round((preis0 + (gr ? (opt.nurBild ? gr[2] : gr[1]) : 0)) * 100) / 100;
+      const preisVon = () => Math.round((preis0 + (gr ? (opt.nurBild ? gr[2] : gr[1]) : 0) + (opt.proZeichen ? opt.proZeichen * buchstaben(st.text) : 0)) * 100) / 100;
+      let preis = preisVon();
       const vn = gr ? `${vn0} · ${gr[0]}` : vn0;
       const motiv = p.liste ? p.liste[st.wahl] : null;
       const gb = (gr && gr[3]) || {};   // Größe mit eigenem Bild
       const bildJetzt = (motiv && motiv[1]) || gb.bild || opt.bild || p.bild;
       inhalt.innerHTML = `<div class="konf">
         <div class="konf-bild"><canvas id="konf-canvas" width="700" height="700" aria-label="${esc(p.name)} in deiner Farbe"></canvas>
-          <div class="konf-farbpunkt">${p.festeFarbe ? esc(p.festeFarbe) : `<i style="background:${hex(st.farbe)}"></i>${esc(st.farbe)}${opt.akzent ? ` &nbsp;+&nbsp; <i style="background:${hex(st.akzent)}"></i>${esc(st.akzent)}` : ''}`}</div></div>
+          <div class="konf-farbpunkt">${p.festeFarbe ? esc(p.festeFarbe) : `<i style="background:${hex(st.farbe)}"></i>${esc(st.farbe)}${opt.akzent ? ` &nbsp;+&nbsp; <i style="background:${hex(st.akzent)}"></i>${esc(st.akzent)}` : ''}${opt.dritt ? ` &nbsp;+&nbsp; <i style="background:${hex(st.dritt)}"></i>${esc(st.dritt)}` : ''}`}</div></div>
         <div class="konf-form">
           <h3>${esc(p.name)}</h3>
-          <div class="konf-preis">${eur(preis * st.menge)}</div>
+          <div class="konf-preis" id="konf-preis">${eur(preis * st.menge)}${opt.proZeichen && !buchstaben(st.text) ? ` <small style="font-size:15px;font-weight:700">+ ${eur(opt.proZeichen)} je Buchstabe</small>` : ''}</div>
           ${p.groessen ? `<div class="konf-gruppe"><b>Größe</b><div class="varianten">${p.groessen.map((g, i) =>
             `<label><span><input type="radio" name="gr" value="${i}" ${i === st.g ? 'checked' : ''}> ${esc(g[0])}</span><span>${(opt.nurBild ? g[2] : g[1]) ? (p.varianten[0][1] ? '+ ' : '') + eur(opt.nurBild ? g[2] : g[1]) : ''}</span></label>`).join('')}</div></div>` : ''}
           ${p.varianten.length > 1 ? `<div class="konf-gruppe"><b>Ausführung</b><div class="varianten">${p.varianten.map((v, i) =>
-            `<label><span><input type="radio" name="var" value="${i}" ${i === st.v ? 'checked' : ''}> ${esc(v[0])}</span><span>${eur(v[1] + (gr ? ((v[2] || {}).nurBild ? gr[2] : gr[1]) : 0))}</span></label>`).join('')}</div></div>` : ''}
+            `<label><span><input type="radio" name="var" value="${i}" ${i === st.v ? 'checked' : ''}> ${esc(v[0])}</span><span>${(v[2] || {}).proZeichen ? `${eur(v[1])} + ${eur(v[2].proZeichen)}/Buchst.` : eur(v[1] + (gr ? ((v[2] || {}).nurBild ? gr[2] : gr[1]) : 0))}</span></label>`).join('')}</div></div>` : ''}
           ${p.liste ? `<div class="konf-gruppe"><b>${esc(p.listeName || 'Motiv')}</b><select id="konf-wahl" class="konf-wahl">${p.liste.map((m, i) => m[0].startsWith('—') ? `<option disabled>${esc(m[0])}</option>` : `<option value="${i}" ${i === st.wahl ? 'selected' : ''}>${esc(m[0])}</option>`).join('')}</select>${motiv && motiv[2] ? `<small class="konf-notiz">${esc(motiv[2])}</small>` : ''}</div>` : ''}
           ${p.festeFarbe ? `<div class="konf-gruppe"><b>Farbe</b><div class="farbname">${esc(p.festeFarbe)}</div></div>` :
             `<div class="konf-gruppe"><b>${esc(p.farbName || 'Hauptfarbe')}</b>${farbknoepfe(st.farbe, 'farbe')}<div class="farbname">${esc(st.farbe)}</div></div>`}
           ${opt.akzent ? `<div class="konf-gruppe"><b>${esc(p.akzentName || 'Schriftfarbe')}</b>${farbknoepfe(st.akzent, 'akzent')}<div class="farbname">${esc(st.akzent)}</div></div>` : ''}
-          ${opt.text ? `<div class="konf-gruppe"><b>${esc(opt.text)}${opt.pflicht ? '' : ' <small>(optional)</small>'}</b><input type="text" maxlength="40" value="${esc(st.text)}" id="konf-text"></div>` : ''}
+          ${opt.dritt ? `<div class="konf-gruppe"><b>${esc(p.drittName || 'Drittfarbe')}</b>${farbknoepfe(st.dritt, 'dritt')}<div class="farbname">${esc(st.dritt)}</div></div>` : ''}
+          ${opt.text ? `<div class="konf-gruppe"><b>${esc(opt.text)}${opt.pflicht ? '' : ' <small>(optional)</small>'}</b><input type="text" maxlength="${opt.maxZeichen ? opt.maxZeichen + 4 : 40}" value="${esc(st.text)}" id="konf-text" ${opt.proZeichen ? 'style="text-transform:uppercase;letter-spacing:.12em;font-weight:800" autocomplete="off"' : ''}>${opt.proZeichen ? '<small class="konf-notiz">Buchstaben A–Z, Ä Ö Ü, Zahlen, ♥ und Leerzeichen</small>' : ''}</div>` : ''}
           <p class="konf-widerruf" id="konf-wr" ${istEinzel(opt, st.text, motiv && motiv[0]) ? '' : 'hidden'}>⚠ ${WR_TEXT} (§ 312g Abs. 2 Nr. 1 BGB).</p>
           <div class="konf-gruppe"><b>Menge</b><div class="menge"><button type="button" data-m="-1">−</button><span>${st.menge}</span><button type="button" data-m="1">+</button></div></div>
           <div class="konf-los"><button class="knopf" id="konf-rein">In den Warenkorb</button><a href="#" id="konf-korb" style="font-weight:800;color:var(--orange-d)">${korb.length ? 'Zum Warenkorb ›' : ''}</a></div>
           <p class="konf-hinweis">Endpreis, gemäß § 19 UStG ohne Umsatzsteuer · zzgl. ${eur(VERSAND)} Versand oder kostenlos in Lünen abholen (dann 5 % Rabatt) · Lieferzeit ca. 14 Tage.</p>
         </div></div>`;
+      if (p.vorschau === 'perlen') perlenVorschau(inhalt.querySelector('#konf-canvas'), st, opt); else
       faerben(inhalt.querySelector('#konf-canvas'), bildJetzt, (motiv && motiv[1]) ? (opt.fk || p.fk) : (gb.fk || opt.fk || p.fk), p.festeFarbe ? null : hex(st.farbe), opt.akzent ? hex(st.akzent) : null);
       inhalt.querySelectorAll('input[name=var]').forEach(r => r.onchange = () => { st.v = +r.value; zeichnen(); });
       inhalt.querySelectorAll('input[name=gr]').forEach(r => r.onchange = () => { st.g = +r.value; zeichnen(); });
       inhalt.querySelectorAll('.farben button').forEach(b => b.onclick = () => { st[b.dataset.art] = b.dataset.farbe; zeichnen(); });
       inhalt.querySelectorAll('.farbreiter button').forEach(b => b.onclick = () => { st.tab[b.dataset.art] = b.dataset.tab; zeichnen(); });
       inhalt.querySelectorAll('.menge button').forEach(b => b.onclick = () => { st.menge = Math.max(1, Math.min(20, st.menge + +b.dataset.m)); zeichnen(); });
-      const t = inhalt.querySelector('#konf-text'); if (t) t.oninput = () => { st.text = t.value; const wr = inhalt.querySelector('#konf-wr'); if (wr) wr.hidden = !istEinzel(opt, st.text.trim(), motiv && motiv[0]); };
+      const t = inhalt.querySelector('#konf-text'); if (t) t.oninput = () => {
+        if (opt.proZeichen) {   // nur erlaubte Zeichen, Höchstzahl Buchstaben, Preis + Vorschau sofort
+          let z = zeichenVon(t.value); while (z.filter(c => c !== ' ').length > opt.maxZeichen) z.pop();
+          const neu = z.join(''); if (neu !== t.value.toUpperCase()) t.value = neu;
+          st.text = neu; preis = preisVon(); inhalt.querySelector('#konf-preis').innerHTML = eur(preis * st.menge) + (buchstaben(st.text) ? '' : ` <small style="font-size:15px;font-weight:700">+ ${eur(opt.proZeichen)} je Buchstabe</small>`);
+          perlenVorschau(inhalt.querySelector('#konf-canvas'), st, opt);
+        }
+        st.text = opt.proZeichen ? st.text : t.value; const wr = inhalt.querySelector('#konf-wr'); if (wr) wr.hidden = !istEinzel(opt, st.text.trim(), motiv && motiv[0]); };
       const w = inhalt.querySelector('#konf-wahl'); if (w) w.onchange = () => { st.wahl = +w.value; zeichnen(); };
       inhalt.querySelector('#konf-korb').onclick = e => { e.preventDefault(); zeigeKorb(); };
       inhalt.querySelector('#konf-rein').onclick = () => {
         if (opt.pflicht && !st.text.trim()) { t.focus(); t.style.borderColor = '#d32f2f'; return; }
-        korb.push({ id, v: st.v, variante: vn, preis, farbe: p.festeFarbe || st.farbe, akzent: opt.akzent ? st.akzent : '', text: opt.text ? st.text.trim() : '', motiv: motiv ? motiv[0] : '', g: st.g, menge: st.menge, einzel: istEinzel(opt, opt.text ? st.text.trim() : '', motiv && motiv[0]) });
+        if (opt.proZeichen && !buchstaben(st.text)) { t.focus(); t.style.borderColor = '#d32f2f'; return; }
+        korb.push({ id, v: st.v, variante: vn, preis, farbe: p.festeFarbe || st.farbe, akzent: opt.akzent ? st.akzent : '', dritt: opt.dritt ? st.dritt : '', text: opt.text ? st.text.trim() : '', motiv: motiv ? motiv[0] : '', g: st.g, menge: st.menge, einzel: istEinzel(opt, opt.text ? st.text.trim() : '', motiv && motiv[0]) });
         merken(); korbKnopf.classList.remove('huepf'); void korbKnopf.offsetWidth; korbKnopf.classList.add('huepf');
         zeigeKorb();
       };
@@ -191,7 +256,7 @@
     const versand = lieferung === 'versand' && korb.length ? VERSAND : 0;
     return { waren, rabatt, versand, gesamt: Math.round((waren - rabatt + versand) * 100) / 100 };
   };
-  const details = p => [p.motiv && `Motiv: ${p.motiv}`, p.farbe && `Farbe: ${p.farbe}`, p.akzent && `${(P[p.id].akzentName || 'Schrift')}: ${p.akzent}`, p.text && `Text: „${p.text}“`].filter(Boolean).join(' · ');
+  const details = p => [p.motiv && `Motiv: ${p.motiv}`, p.farbe && `${P[p.id].farbName || 'Farbe'}: ${p.farbe}`, p.akzent && `${(P[p.id].akzentName || 'Schrift')}: ${p.akzent}`, p.dritt && `${P[p.id].drittName || 'Drittfarbe'}: ${p.dritt}`, p.text && `Text: „${p.text}“`].filter(Boolean).join(' · ');
 
   function zeigeKorb() {
     const s = summen();
@@ -240,7 +305,7 @@
   const auftragscode = s => {
     const daten = { nr: 'YW3D-' + new Date().toISOString().slice(2, 10).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(),
       datum: new Date().toISOString(), lieferung, summen: s,
-      pos: korb.map(p => ({ id: p.id, v: p.v ?? Math.max(0, P[p.id].varianten.findIndex(v => v[0] === p.variante)), variante: p.variante, farbe: p.farbe, akzent: p.akzent, text: p.text, motiv: p.motiv || "", groesse: p.g ?? null, menge: p.menge, preis: p.preis, widerruf: !einzelVon(p) })) };
+      pos: korb.map(p => ({ id: p.id, v: p.v ?? Math.max(0, P[p.id].varianten.findIndex(v => v[0] === p.variante)), variante: p.variante, farbe: p.farbe, akzent: p.akzent, dritt: p.dritt || "", text: p.text, motiv: p.motiv || "", groesse: p.g ?? null, menge: p.menge, preis: p.preis, widerruf: !einzelVon(p) })) };
     return 'YW3D1:' + btoa(unescape(encodeURIComponent(JSON.stringify(daten)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   };
 
