@@ -12,7 +12,8 @@
     ['Basic', 'Basic · Standard', 'Jade White #FFFFFF|Beige #F7E6DE|Gold #E4BD68|Silver #A6A9AA|Gray #8E9089|Bronze #847D48|Brown #9D432C|Cocoa Brown #6F5034|Maroon Red #9D2235|Red #C12E1F|Magenta #EC008C|Pink #F55A74|Hot Pink #F5547C|Orange #FF6A13|Pumpkin Orange #FF9016|Sunflower Yellow #FEC600|Yellow #F4EE2A|Bright Green #BECF00|Bambu Green #00AE42|Mistletoe Green #3F8E43|Turquoise #00B1B7|Cyan #0086D6|Blue #0A2989|Cobalt Blue #0056B8|Purple #5E43B7|Indigo Purple #482960|Blue Gray #5B6579|Light Gray #D1D3D5|Dark Gray #545454|Black #000000'],
     ['Matte', 'Matt', 'Ivory White #FFFFFF|Bone White #CBC6B8|Desert Tan #E8DBB7|Latte Brown #D3B7A7|Caramel #AE835B|Terracotta #B15533|Lilac Purple #AE96D4|Sakura Pink #E8AFCF|Mandarin Orange #F99963|Lemon Yellow #F7D959|Plum #950051|Scarlet Red #DE4343|Dark Red #BB3D43|Dark Brown #7D6556|Dark Chocolate #4D3324|Dark Green #68724D|Grass Green #61C680|Apple Green #C2E189|Ice Blue #A3D8E1|Sky Blue #56B7E6|Marine Blue #0078BF|Dark Blue #042F56|Ash Gray #9B9EA0|Nardo Gray #757575|Charcoal #1B1B1B'],
     ['Silk+', 'Silk · Seidenglanz', 'Gold #F4A925|Silver #C8C8C8|Titan Gray #5F6367|Blue #008BDA|Purple #8671CB|Candy Red #D02727|Candy Green #018814|Rose Gold #BA9594|Baby Blue #A8C6EE|Pink #F7ADA6|Mint #96DCB9|Champagne #F3CFB2|White #FFFFFF'],
-    ['Effekt', 'Glitzer, Marmor & Galaxy', 'Classic Gold Sparkle #CEA629|Slate Gray Sparkle #8E9089|Crimson Red Sparkle #792B36|Royal Purple Sparkle #483D8B|Alpine Green Sparkle #3F5443|Onyx Black Sparkle #2D2B28|White Marble #F7F3F0|Red Granite #AD4E38|Galaxy Brown #684A43|Galaxy Green #3B665E|Galaxy Nebulae #424379|Galaxy Purple #594177']
+    ['Effekt', 'Glitzer, Marmor & Galaxy', 'Classic Gold Sparkle #CEA629|Slate Gray Sparkle #8E9089|Crimson Red Sparkle #792B36|Royal Purple Sparkle #483D8B|Alpine Green Sparkle #3F5443|Onyx Black Sparkle #2D2B28|White Marble #F7F3F0|Red Granite #AD4E38|Galaxy Brown #684A43|Galaxy Green #3B665E|Galaxy Nebulae #424379|Galaxy Purple #594177'],
+    ['Wood', 'Holz', 'Black Walnut #4F3F24|Rosewood #4C241C|Clay Brown #995F11|Classic Birch #918669|White Oak #D6CCA3|Ochre Yellow #C98935']
   ].map(([id, titel, liste]) => ({ id, titel, farben: liste.split('|').map(s => { const i = s.lastIndexOf(' #'); return [s.slice(0, i), s.slice(i + 1)]; }) }));
   const FARBE = {};   // "Basic: Orange" -> {hex, gruppe}
   GRUPPEN.forEach(g => g.farben.forEach(([n, h]) => { FARBE[`${g.id}: ${n}`] = { hex: h, gruppe: g.id, name: n }; }));
@@ -52,6 +53,14 @@
     bierkasten:   { name: 'Batterie-Bierkasten', bild: 'img/p-batterie-bierkasten.jpg', fk: 'img/fk-batterie-bierkasten.png', farbe: 'Matte: Marine Blue', akzentName: 'Schriftfarbe', akzentStandard: 'Basic: Jade White',
                     varianten: [['AA (20 Stück)', 9.90, { akzent: true }], ['AAA (20 Stück)', 8.90, { akzent: true, bild: 'img/p-batterie-bierkasten-aaa.jpg', fk: 'img/fk-batterie-bierkasten-aaa.png' }], ['Set AA + AAA', 16.90, { akzent: true, bild: 'img/p-batterie-bierkasten-set.jpg', fk: 'img/fk-batterie-bierkasten-set.png' }],
                                ['AA klein (12 Stück)', 7.90, { akzent: true, bild: 'img/p-batterie-bierkasten-aa12.jpg', fk: 'img/fk-batterie-bierkasten-aa12.png' }], ['AAA klein (12 Stück)', 6.90, { akzent: true, bild: 'img/p-batterie-bierkasten-aaa12.jpg', fk: 'img/fk-batterie-bierkasten-aaa12.png' }]] },
+    munitionskiste: { name: 'Munitionskiste', bild: 'img/p-munitionskiste.jpg', fk: 'img/fk-munitionskiste.png', farbe: 'Matte: Dark Green', farbName: 'Farbe',
+                    groessen: [['Mini · ca. 8 × 4 × 6 cm', 9.90, 9.90, { bild: 'img/p-munitionskiste-mini.jpg', fk: 'img/fk-munitionskiste-mini.png' }], ['S · ca. 11 × 6 × 8 cm', 14.90, 14.90, { bild: 'img/p-munitionskiste-s.jpg', fk: 'img/fk-munitionskiste-s.png' }],
+                               ['M · ca. 16 × 8 × 11 cm', 24.90, 24.90, { bild: 'img/p-munitionskiste-m.jpg', fk: 'img/fk-munitionskiste-m.png' }], ['L · ca. 22 × 10 × 14 cm', 39.90, 39.90, { bild: 'img/p-munitionskiste-l.jpg', fk: 'img/fk-munitionskiste-l.png' }]],
+                    varianten: [['Aufdruck „CAL. 3D“', 0], ['Mit Wunschtext', 3.00, { text: 'Wunschtext statt „CAL. 3D“ (max. 14 Zeichen)', pflicht: true }]] },
+    waffenkiste:  { name: 'Waffenkiste im Holzlook', bild: 'img/p-waffenkiste.jpg', fk: 'img/fk-waffenkiste.png', farbe: 'Wood: Clay Brown', farbName: 'Holzton',
+                    groessen: [['S · ca. 13 × 7 × 6 cm', 19.90, 19.90, { bild: 'img/p-waffenkiste-s.jpg', fk: 'img/fk-waffenkiste-s.png' }], ['M · ca. 19 × 9 × 7 cm', 34.90, 34.90, { bild: 'img/p-waffenkiste-m.jpg', fk: 'img/fk-waffenkiste-m.png' }],
+                               ['L · ca. 24 × 10 × 8 cm', 49.90, 49.90, { bild: 'img/p-waffenkiste-l.jpg', fk: 'img/fk-waffenkiste-l.png' }]],
+                    varianten: [['Aufdruck „SPECIAL CARGO“', 0], ['Mit Wunschtext', 3.00, { text: 'Wunschtext statt „SPECIAL CARGO“ (max. 16 Zeichen)', pflicht: true }]] },
     kistenstaender: { name: 'Kistenständer für Batterie-Bierkästen', bild: 'img/p-kistenstaender.jpg', fk: 'img/fk-kistenstaender.png', farbe: 'Basic: Black', farbName: 'Ständerfarbe', akzentName: 'Kastenfarbe', akzentStandard: 'Matte: Marine Blue',
                     varianten: [['Set groß: Ständer + 4 AA-Kästen (20er)', 54.90, { akzent: true }], ['Set Mini: Ständer + 4 AAA-Kästen (12er)', 37.90, { akzent: true, bild: 'img/p-kistenstaender-mini.jpg', fk: 'img/fk-kistenstaender-mini.png' }],
                                 ['Ständer groß (ohne Kästen)', 24.90, { bild: 'img/p-kistenstaender-leer.jpg', fk: 'img/fk-kistenstaender-leer.png' }], ['Ständer Mini (ohne Kästen)', 16.90, { bild: 'img/p-kistenstaender-mini-leer.jpg', fk: 'img/fk-kistenstaender-mini-leer.png' }]] },
@@ -134,7 +143,8 @@
       const preis = Math.round((preis0 + (gr ? (opt.nurBild ? gr[2] : gr[1]) : 0)) * 100) / 100;
       const vn = gr ? `${vn0} · ${gr[0]}` : vn0;
       const motiv = p.liste ? p.liste[st.wahl] : null;
-      const bildJetzt = (motiv && motiv[1]) || opt.bild || p.bild;
+      const gb = (gr && gr[3]) || {};   // Größe mit eigenem Bild
+      const bildJetzt = (motiv && motiv[1]) || gb.bild || opt.bild || p.bild;
       inhalt.innerHTML = `<div class="konf">
         <div class="konf-bild"><canvas id="konf-canvas" width="700" height="700" aria-label="${esc(p.name)} in deiner Farbe"></canvas>
           <div class="konf-farbpunkt">${p.festeFarbe ? esc(p.festeFarbe) : `<i style="background:${hex(st.farbe)}"></i>${esc(st.farbe)}${opt.akzent ? ` &nbsp;+&nbsp; <i style="background:${hex(st.akzent)}"></i>${esc(st.akzent)}` : ''}`}</div></div>
@@ -142,7 +152,7 @@
           <h3>${esc(p.name)}</h3>
           <div class="konf-preis">${eur(preis * st.menge)}</div>
           ${p.groessen ? `<div class="konf-gruppe"><b>Größe</b><div class="varianten">${p.groessen.map((g, i) =>
-            `<label><span><input type="radio" name="gr" value="${i}" ${i === st.g ? 'checked' : ''}> ${esc(g[0])}</span><span>${(opt.nurBild ? g[2] : g[1]) ? '+ ' + eur(opt.nurBild ? g[2] : g[1]) : ''}</span></label>`).join('')}</div></div>` : ''}
+            `<label><span><input type="radio" name="gr" value="${i}" ${i === st.g ? 'checked' : ''}> ${esc(g[0])}</span><span>${(opt.nurBild ? g[2] : g[1]) ? (p.varianten[0][1] ? '+ ' : '') + eur(opt.nurBild ? g[2] : g[1]) : ''}</span></label>`).join('')}</div></div>` : ''}
           ${p.varianten.length > 1 ? `<div class="konf-gruppe"><b>Ausführung</b><div class="varianten">${p.varianten.map((v, i) =>
             `<label><span><input type="radio" name="var" value="${i}" ${i === st.v ? 'checked' : ''}> ${esc(v[0])}</span><span>${eur(v[1] + (gr ? ((v[2] || {}).nurBild ? gr[2] : gr[1]) : 0))}</span></label>`).join('')}</div></div>` : ''}
           ${p.liste ? `<div class="konf-gruppe"><b>${esc(p.listeName || 'Motiv')}</b><select id="konf-wahl" class="konf-wahl">${p.liste.map((m, i) => m[0].startsWith('—') ? `<option disabled>${esc(m[0])}</option>` : `<option value="${i}" ${i === st.wahl ? 'selected' : ''}>${esc(m[0])}</option>`).join('')}</select>${motiv && motiv[2] ? `<small class="konf-notiz">${esc(motiv[2])}</small>` : ''}</div>` : ''}
@@ -155,7 +165,7 @@
           <div class="konf-los"><button class="knopf" id="konf-rein">In den Warenkorb</button><a href="#" id="konf-korb" style="font-weight:800;color:var(--orange-d)">${korb.length ? 'Zum Warenkorb ›' : ''}</a></div>
           <p class="konf-hinweis">Endpreis, gemäß § 19 UStG ohne Umsatzsteuer · zzgl. ${eur(VERSAND)} Versand oder kostenlos in Lünen abholen (dann 5 % Rabatt) · Lieferzeit ca. 14 Tage.</p>
         </div></div>`;
-      faerben(inhalt.querySelector('#konf-canvas'), bildJetzt, opt.fk || p.fk, p.festeFarbe ? null : hex(st.farbe), opt.akzent ? hex(st.akzent) : null);
+      faerben(inhalt.querySelector('#konf-canvas'), bildJetzt, (motiv && motiv[1]) ? (opt.fk || p.fk) : (gb.fk || opt.fk || p.fk), p.festeFarbe ? null : hex(st.farbe), opt.akzent ? hex(st.akzent) : null);
       inhalt.querySelectorAll('input[name=var]').forEach(r => r.onchange = () => { st.v = +r.value; zeichnen(); });
       inhalt.querySelectorAll('input[name=gr]').forEach(r => r.onchange = () => { st.g = +r.value; zeichnen(); });
       inhalt.querySelectorAll('.farben button').forEach(b => b.onclick = () => { st[b.dataset.art] = b.dataset.farbe; zeichnen(); });
