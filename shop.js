@@ -62,7 +62,8 @@
                                ['L · ca. 24 × 10 × 8 cm', 49.90, 49.90, { bild: 'img/p-waffenkiste-l.jpg', fk: 'img/fk-waffenkiste-l.png' }]],
                     varianten: [['Aufdruck „SPECIAL CARGO“', 0], ['Mit Wunschtext', 3.00, { text: 'Wunschtext statt „SPECIAL CARGO“ (max. 16 Zeichen)', pflicht: true }]] },
     namensperlen: { name: 'Namenskette mit Riesen-Buchstabenperlen', bild: 'img/p-namensperlen.jpg', vorschau: 'perlen', farbe: 'Basic: Jade White', farbName: 'Perlenfarbe',
-                    akzentName: 'Buchstabenfarbe', akzentStandard: 'Basic: Black', drittName: 'Herzen & Zwischenperlen', drittStandard: 'Basic: Purple',
+                    akzentName: 'Buchstabenfarbe', akzentStandard: 'Basic: Black', drittName: 'Endstücke & Zwischenperlen', drittStandard: 'Basic: Purple',
+                    listeName: 'Endstücke', liste: [['Herzen'], ['Sterne'], ['Blumen'], ['Kronen'], ['Wolken'], ['Kleeblätter']],
                     varianten: [['5 cm Perlen', 6.00, { akzent: true, dritt: true, text: 'Name (max. 12 Buchstaben)', pflicht: true, proZeichen: 3.50, maxZeichen: 12, d: 5 }],
                                 ['10 cm Perlen', 14.90, { akzent: true, dritt: true, text: 'Name (max. 10 Buchstaben)', pflicht: true, proZeichen: 8.90, maxZeichen: 10, d: 10 }],
                                 ['15 cm Perlen', 29.90, { akzent: true, dritt: true, text: 'Name (max. 8 Buchstaben)', pflicht: true, proZeichen: 19.90, maxZeichen: 8, d: 15 }]] },
@@ -156,9 +157,17 @@
       c.strokeStyle = 'rgba(0,0,0,.18)'; c.lineWidth = r * 0.09; c.beginPath(); c.arc(x, y, r * 0.955, 0, 7); c.stroke();
       const rg = c.createRadialGradient(x - r * .45, y - r * .5, r * .05, x - r * .2, y - r * .25, r * 1.1); rg.addColorStop(0, 'rgba(255,255,255,.55)'); rg.addColorStop(.5, 'rgba(255,255,255,0)'); rg.addColorStop(1, 'rgba(0,0,0,.10)');
       c.fillStyle = rg; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
-    const herz = (x, y, s, farbe, rot) => { c.save(); c.translate(x, y); c.rotate(rot); c.scale(s / 100, s / 100); c.beginPath(); c.moveTo(0, 38);
-      c.bezierCurveTo(-60, 0, -48, -46, -14, -42); c.bezierCurveTo(-4, -41, 0, -32, 0, -26); c.bezierCurveTo(0, -32, 4, -41, 14, -42); c.bezierCurveTo(48, -46, 60, 0, 0, 38); c.closePath();
-      c.fillStyle = farbe; c.fill(); const rg = c.createRadialGradient(-20, -25, 4, 0, 0, 60); rg.addColorStop(0, 'rgba(255,255,255,.55)'); rg.addColorStop(1, 'rgba(0,0,0,.25)'); c.fillStyle = rg; c.fill(); c.restore(); };
+    const formPfad = (form) => {   // Endstück-Form in einem Feld von ca. −50…50
+      const pf = new Path2D();
+      if (form === 'Sterne') { for (let k = 0; k < 12; k++) { const r = k % 2 ? 52 : 27, a = -Math.PI / 2 + k * Math.PI / 6; k ? pf.lineTo(r * Math.cos(a), r * Math.sin(a)) : pf.moveTo(r * Math.cos(a), r * Math.sin(a)); } pf.closePath(); }
+      else if (form === 'Blumen') { for (let k = 0; k < 5; k++) { const a = -Math.PI / 2 + k * 2 * Math.PI / 5; pf.moveTo(30 * Math.cos(a) + 20, 30 * Math.sin(a)); pf.arc(30 * Math.cos(a), 30 * Math.sin(a), 20, 0, 7); } pf.moveTo(22, 0); pf.arc(0, 0, 22, 0, 7); }
+      else if (form === 'Kronen') { pf.moveTo(-46, 34); pf.lineTo(-50, -26); pf.lineTo(-26, 2); pf.lineTo(-15, -18); pf.lineTo(15, -18); pf.lineTo(26, 2); pf.lineTo(50, -26); pf.lineTo(46, 34); pf.closePath(); pf.moveTo(16, -30); pf.arc(0, -30, 16, 0, 7); }
+      else if (form === 'Wolken') { [[-26, 8, 22], [0, -8, 30], [28, 6, 22], [-8, 16, 22], [14, 16, 22]].forEach(([x, y, r]) => { pf.moveTo(x + r, y); pf.arc(x, y, r, 0, 7); }); }
+      else if (form === 'Kleeblätter') { [[0, -24], [24, 0], [0, 24], [-24, 0], [0, 0]].forEach(([x, y]) => { pf.moveTo(x + 22, y); pf.arc(x, y, 22, 0, 7); }); }
+      else { pf.moveTo(0, 38); pf.bezierCurveTo(-60, 0, -48, -46, -14, -42); pf.bezierCurveTo(-4, -41, 0, -32, 0, -26); pf.bezierCurveTo(0, -32, 4, -41, 14, -42); pf.bezierCurveTo(48, -46, 60, 0, 0, 38); pf.closePath(); }
+      return pf; };
+    const herz = (x, y, s, farbe, rot) => { c.save(); c.translate(x, y); c.rotate(rot); c.scale(s / 100, s / 100); const pf = formPfad(st.form);
+      c.fillStyle = farbe; c.fill(pf, 'nonzero'); const rg = c.createRadialGradient(-20, -25, 4, 0, 0, 60); rg.addColorStop(0, 'rgba(255,255,255,.55)'); rg.addColorStop(1, 'rgba(0,0,0,.25)'); c.fillStyle = rg; c.fill(pf, 'nonzero'); c.restore(); };
     proZeile.forEach((z, zi) => {
       const L = z.reduce((s, t) => s + t[1], 0) * d; let x = (W - L) / 2;
       const y0 = (H - 60) * (zi + 0.5) / zeilen + 10, bogen = d * 0.12;
@@ -171,7 +180,7 @@
           c.fillStyle = A1; c.font = `900 ${Math.round(w * 0.56)}px "Nunito","Arial Black",sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(ch, cx, cy + w * 0.03); }
         else if (art === 'zw') { c.fillStyle = D1; const ww = w * 0.8, hh = d * 0.3; c.beginPath(); c.roundRect(cx - ww / 2, cy - hh / 2, ww, hh, ww * 0.35); c.fill();
           c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(cx - ww / 2 + 2, cy - hh / 2 + 2, ww - 4, hh * 0.25); }
-        else if (art === 'herz') { schatten(cx, cy, w / 2.2); herz(cx, cy, w * 1.05, D1, (i === 0 ? -1 : 1) * 0.35); }
+        else if (art === 'herz') { schatten(cx, cy, w / 2.2); herz(cx, cy, w * 1.05, D1, st.form === 'Herzen' ? (i === 0 ? -1 : 1) * 0.35 : 0); }
         x += w;
       });
     });
@@ -221,7 +230,7 @@
           <div class="konf-los"><button class="knopf" id="konf-rein">In den Warenkorb</button><a href="#" id="konf-korb" style="font-weight:800;color:var(--orange-d)">${korb.length ? 'Zum Warenkorb ›' : ''}</a></div>
           <p class="konf-hinweis">Endpreis, gemäß § 19 UStG ohne Umsatzsteuer · zzgl. ${eur(VERSAND)} Versand oder kostenlos in Lünen abholen (dann 5 % Rabatt) · Lieferzeit ca. 14 Tage.</p>
         </div></div>`;
-      if (p.vorschau === 'perlen') perlenVorschau(inhalt.querySelector('#konf-canvas'), st, opt); else
+      if (p.vorschau === 'perlen') { st.form = motiv ? motiv[0] : 'Herzen'; perlenVorschau(inhalt.querySelector('#konf-canvas'), st, opt); } else
       faerben(inhalt.querySelector('#konf-canvas'), bildJetzt, (motiv && motiv[1]) ? (opt.fk || p.fk) : (gb.fk || opt.fk || p.fk), p.festeFarbe ? null : hex(st.farbe), opt.akzent ? hex(st.akzent) : null);
       inhalt.querySelectorAll('input[name=var]').forEach(r => r.onchange = () => { st.v = +r.value; zeichnen(); });
       inhalt.querySelectorAll('input[name=gr]').forEach(r => r.onchange = () => { st.g = +r.value; zeichnen(); });
@@ -256,7 +265,7 @@
     const versand = lieferung === 'versand' && korb.length ? VERSAND : 0;
     return { waren, rabatt, versand, gesamt: Math.round((waren - rabatt + versand) * 100) / 100 };
   };
-  const details = p => [p.motiv && `Motiv: ${p.motiv}`, p.farbe && `${P[p.id].farbName || 'Farbe'}: ${p.farbe}`, p.akzent && `${(P[p.id].akzentName || 'Schrift')}: ${p.akzent}`, p.dritt && `${P[p.id].drittName || 'Drittfarbe'}: ${p.dritt}`, p.text && `Text: „${p.text}“`].filter(Boolean).join(' · ');
+  const details = p => [p.motiv && `${P[p.id].listeName || 'Motiv'}: ${p.motiv}`, p.farbe && `${P[p.id].farbName || 'Farbe'}: ${p.farbe}`, p.akzent && `${(P[p.id].akzentName || 'Schrift')}: ${p.akzent}`, p.dritt && `${P[p.id].drittName || 'Drittfarbe'}: ${p.dritt}`, p.text && `Text: „${p.text}“`].filter(Boolean).join(' · ');
 
   function zeigeKorb() {
     const s = summen();
